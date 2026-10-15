@@ -19,6 +19,7 @@ import { PortfolioEntrance } from "@/components/WelcomeLanding";
 import { LightningPortrait } from "@/components/LightningPortrait";
 import { PortfolioMotion } from "@/components/PortfolioMotion";
 import { ThemeToggle } from "@/components/ThemeToggle";
+import { ScrollTypingSectionHeader } from "@/components/ScrollTypingSectionHeader";
 import { ScrollTypewriter } from "@/components/ScrollTypewriter";
 
 const featuredPlatforms = [
@@ -534,19 +535,12 @@ export default function Home() {
           {/* ============ WORK ============ */}
           <section className="section" id="work">
             <div className="container">
-              <header className="section-head" data-reveal="up">
-                <p className="section-tag">
-                  <span className="line" />01 · SELECTED WORK
-                </p>
-                <h2 className="section-title">Production Platforms &amp; Systems</h2>
-                <ScrollTypewriter
-                  as="p"
-                  className="section-lead"
-                  text="Mission-critical applications engineered for sub-second delivery, relational data integrity, and high-concurrency environments. Hover a card to move it in 3D."
-                  speed={18}
-                  delay={100}
-                />
-              </header>
+              <ScrollTypingSectionHeader
+                className="section-head"
+                tag="01 · SELECTED WORK"
+                title="Web Applications Built by Ramesh Maharjan"
+                lead="Explore my full-stack development work across restaurant POS systems, corporate websites, education portals, and government services."
+              />
 
               <div className="projects-grid">
                 {featuredPlatforms.map((project, idx) => (
@@ -596,19 +590,12 @@ export default function Home() {
           {/* ============ EXPERIENCE ============ */}
           <section className="section" id="experience">
             <div className="container">
-              <header className="section-head" data-reveal="up">
-                <p className="section-tag">
-                  <span className="line" />02 · CAREER TIMELINE
-                </p>
-                <h2 className="section-title">Professional Experience &amp; Education</h2>
-                <ScrollTypewriter
-                  as="p"
-                  className="section-lead"
-                  text="Engineering leadership, design craftsmanship, and rigorous theoretical foundations in computer applications."
-                  speed={20}
-                  delay={100}
-                />
-              </header>
+              <ScrollTypingSectionHeader
+                className="section-head"
+                tag="02 · CAREER TIMELINE"
+                title="Professional Experience & Education"
+                lead="My software development experience at NIRC Nepal and education in computer applications."
+              />
 
               <div className="timeline">
                 <div className="timeline-spine" aria-hidden="true" />
@@ -677,19 +664,12 @@ export default function Home() {
           {/* ============ CAPABILITIES ============ */}
           <section className="section" id="capabilities">
             <div className="container">
-              <header className="section-head" data-reveal="up">
-                <p className="section-tag">
-                  <span className="line" />03 · CORE DISCIPLINES
-                </p>
-                <h2 className="section-title">Engineering Pillars &amp; Capabilities</h2>
-                <ScrollTypewriter
-                  as="p"
-                  className="section-lead"
-                  text="The foundational disciplines I bring to architecting, designing, and scaling digital products. Hover (or tap) a card to flip it."
-                  speed={18}
-                  delay={100}
-                />
-              </header>
+              <ScrollTypingSectionHeader
+                className="section-head"
+                tag="03 · CORE DISCIPLINES"
+                title="Full-Stack Development & UI/UX Skills"
+                lead="I build React and Next.js interfaces, develop backend APIs with Laravel and Node.js, and design PostgreSQL and MariaDB databases."
+              />
 
               <div className="flip-grid">
                 {capabilities.map((cap) => (
@@ -718,19 +698,12 @@ export default function Home() {
           {/* ============ STACK ============ */}
           <section className="section" id="stack">
             <div className="container">
-              <header className="section-head" data-reveal="up">
-                <p className="section-tag">
-                  <span className="line" />04 · PRODUCTION TOOLCHAIN
-                </p>
-                <h2 className="section-title">Battle-Tested Technologies &amp; Tools</h2>
-                <ScrollTypewriter
-                  as="p"
-                  className="section-lead"
-                  text="The production stack I leverage daily to design, build, test, and ship resilient digital systems. Drag or move your cursor to spin the 3D sphere."
-                  speed={18}
-                  delay={100}
-                />
-              </header>
+              <ScrollTypingSectionHeader
+                className="section-head"
+                tag="04 · PRODUCTION TOOLCHAIN"
+                title="Technologies & Development Tools"
+                lead="The tools I use for web development include TypeScript, React, Next.js, Laravel, PostgreSQL, MariaDB, and Figma."
+              />
 
               <FloatingTechIcons />
             </div>

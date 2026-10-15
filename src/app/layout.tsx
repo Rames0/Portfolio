@@ -87,7 +87,11 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning data-theme="dark" className="dark">
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossOrigin="anonymous"
+        />
         <link
           href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;600&display=swap"
           rel="stylesheet"
@@ -126,6 +130,7 @@ export default function RootLayout({
                   description:
                     "Portfolio of Ramesh Maharjan, a full-stack developer in Kathmandu specializing in Next.js, React, Laravel, and enterprise architecture.",
                   isPartOf: { "@id": "https://ramesh0.com.np/#website" },
+                  mainEntity: { "@id": "https://ramesh0.com.np/#person" },
                   about: { "@id": "https://ramesh0.com.np/#person" },
                 },
                 {
@@ -202,7 +207,7 @@ export default function RootLayout({
                   text: "Java, Grails Engine, Spring Security, MariaDB, HTML/CSS",
                 },
               ],
-            }),
+            }).replace(/</g, "\\u003c"),
           }}
         />
       </head>
