@@ -367,6 +367,9 @@ main > .section > .container, .hero-grid, .stats-strip { will-change: transform,
 }
 .nav-link span {
   display: inline-block;
+  flex-shrink: 0;
+  white-space: nowrap;
+  font-weight: 600;
   height: 36px;
   line-height: 36px;
   position: relative;
@@ -375,6 +378,7 @@ main > .section > .container, .hero-grid, .stats-strip { will-change: transform,
 }
 .nav-link span::after {
   content: attr(data-text);
+  white-space: nowrap;
   position: absolute;
   left: 0;
   top: 100%;

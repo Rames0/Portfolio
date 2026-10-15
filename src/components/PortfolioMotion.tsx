@@ -516,25 +516,8 @@ export function PortfolioMotion() {
         );
       }
 
-      // Footer float
-      const footer = document.querySelector<HTMLElement>(".site-footer");
-      if (footer) {
-        gsap.fromTo(
-          footer,
-          { y: 60, opacity: 0.3 },
-          {
-            y: 0,
-            opacity: 1,
-            ease: "none",
-            scrollTrigger: {
-              trigger: footer,
-              start: "top 100%",
-              end: "top 90%",
-              scrub: 0.5,
-            },
-          },
-        );
-      }
+      // Keep the footer in normal flow: a bottom-of-page reveal can require
+      // scroll distance beyond the document's end, leaving it displaced.
     });
 
     // Velocity skew on main
