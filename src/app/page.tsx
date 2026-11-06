@@ -2,6 +2,7 @@
 
 import { FormEvent, useEffect, useState } from "react";
 import emailjs from "@emailjs/browser";
+import { createResume } from "@/lib/createResume";
 import Image from "next/image";
 import profilePic from "../../public/Profile.jpeg";
 import ambienceImg from "../../public/Ambience.png";
@@ -129,6 +130,8 @@ const capabilities = [
 ];
 
 export default function Home() {
+  const [isDownloadingCV, setIsDownloadingCV] = useState(false);
+  const [cvError, setCvError] = useState("");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [formStatus, setFormStatus] = useState("");
@@ -174,19 +177,24 @@ export default function Home() {
     const sections = navLinks
       .map((a) => {
         const href = a.getAttribute("href");
-        return href ? document.querySelector<HTMLElement>(href) : null;
+        return href?.startsWith("#")
+          ? document.getElementById(href.slice(1))
+          : null;
       })
-      .filter(Boolean) as HTMLElement[];
+      .filter((section): section is HTMLElement => section !== null);
 
     const updateActiveNav = () => {
+      navLinks.forEach((link) => link.removeAttribute("aria-current"));
       const scrollY = window.scrollY;
       const docHeight = document.documentElement.scrollHeight;
       const winHeight = window.innerHeight;
 
       if (scrollY + winHeight >= docHeight - 70) {
-        navLinks.forEach((a) =>
-          a.classList.toggle("is-active", a.getAttribute("href") === "#contact")
-        );
+        navLinks.forEach((a) => {
+          const active = a.getAttribute("href") === "#contact";
+          a.classList.toggle("is-active", active);
+          if (active) a.setAttribute("aria-current", "location");
+        });
         return;
       }
 
@@ -203,11 +211,12 @@ export default function Home() {
         }
       }
 
-      if (currentId) {
-        navLinks.forEach((a) =>
-          a.classList.toggle("is-active", a.getAttribute("href") === `#${currentId}`)
-        );
-      }
+      navLinks.forEach((a) => {
+        const active = a.getAttribute("href") === `#${currentId}`;
+        a.classList.toggle("is-active", active);
+        if (active) a.setAttribute("aria-current", "location");
+        else a.removeAttribute("aria-current");
+      });
     };
 
     window.addEventListener("scroll", updateActiveNav, { passive: true });
@@ -237,6 +246,19 @@ export default function Home() {
     navLinks.forEach((a) => a.classList.toggle("is-active", a.getAttribute("href") === href));
   };
 
+  const downloadCV = async () => {
+    if (isDownloadingCV) return;
+    setIsDownloadingCV(true);
+    setCvError("");
+    try {
+      await createResume();
+    } catch {
+      setCvError("The CV could not be downloaded. Please try again.");
+    } finally {
+      setIsDownloadingCV(false);
+    }
+  };
+
   const copyEmail = async () => {
     try {
       await navigator.clipboard.writeText("mhrjan0@gmail.com");
@@ -249,6 +271,8 @@ export default function Home() {
 
   const handleFormSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (isSubmitting) return;
+    setFallbackMailto(null);
     const form = e.currentTarget;
     const formData = new FormData(form);
     const name = String(formData.get("name") || "").trim();
@@ -308,13 +332,9 @@ export default function Home() {
       setFormStatusType("error");
       setFallbackMailto(mailtoUrl);
 
-      if (errorText.includes("535") || errorText.includes("BadCredentials") || errObj?.status === 412) {
-        setFormStatus("EmailJS Error (Google 535 Bad Credentials): The Gmail App Password in your EmailJS dashboard has expired or is invalid. Click the link below to send directly via your mail client.");
-      } else if (errObj?.status === 400 || errObj?.status === 404) {
-        setFormStatus("EmailJS configuration error: Invalid Service ID or Template ID.");
-      } else {
-        setFormStatus("Transmission error over EmailJS socket. Please click below to send via your mail client.");
-      }
+      setFormStatus(
+        "Your message could not be sent. Please use the email link below to contact me directly.",
+      );
     } finally {
       setIsSubmitting(false);
     }
@@ -437,7 +457,18 @@ export default function Home() {
                   delay={180}
                 />
 
+                {cvError && <p role="alert">{cvError}</p>}
                 <div className="hero-actions">
+                  <button
+                    type="button"
+                    onClick={downloadCV}
+                    disabled={isDownloadingCV}
+                    aria-busy={isDownloadingCV}
+                    className="btn btn-outline btn-3d"
+                  >
+                    <i className="fa-solid fa-download" aria-hidden="true" />
+                    <span>{isDownloadingCV ? "Preparing CV…" : "Download CV"}</span>
+                  </button>
                   <a href="#work" className="btn btn-primary btn-3d">
                     <i className="fa-solid fa-layer-group" />
                     <span>Explore Selected Work</span>

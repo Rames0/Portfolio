@@ -51,3 +51,6 @@ next-env.d.ts
 
 # Lockfiles (standardized on bun.lock)
 package-lock.json
+
+# Repowise API keys (local)
+.repowise/.env
