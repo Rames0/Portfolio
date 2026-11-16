@@ -283,6 +283,11 @@ export async function createResume() {
             stack: "Java  Grails  JavaScript  HTML  CSS",
             desc: "Secure, accessible portal consolidating 50+ government services for citizens.",
         },
+        {
+            title: "Xoditor - Document Editor",
+            stack: "Vanilla JavaScript  CodeMirror  HTML  CSS",
+            desc: "Built a self-hosted JavaScript document editor for real writing: typography, tables, Nepali fonts, and a CodeMirror HTML source view. One stylesheet and script, HTML in and HTML out, with no API key or hosted account.",
+        },
     ]).forEach((p) => {
         checkMain(22);
         doc.setFont("helvetica", "bold");

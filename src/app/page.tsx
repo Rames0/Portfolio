@@ -11,6 +11,7 @@ import kansaiImg from "../../public/Kansai.png";
 import lucazImg from "../../public/Lucaz.png";
 import rakminaImg from "../../public/Rakmina.png";
 import samImg from "../../public/Sam.png";
+import xoditorImg from "../../public/Xoditor.png";
 import faviconSvg from "../../public/favicon.svg";
 
 import { AntigravityBackground } from "@/components/AntigravityBackground";
@@ -30,8 +31,8 @@ const featuredPlatforms = [
     subtitle: "High-Pressure Restaurant Operating Engine",
     image: lucazImg,
     tags: [
-      "Laravel 11",
-      "MariaDB ACID",
+      "Next.js",
+      "MariaDB",
       "Node.js WebSockets",
       "Local-First Queue",
     ],
@@ -48,7 +49,6 @@ const featuredPlatforms = [
       "React 19",
       "TypeScript",
       "Tailwind CSS",
-      "RSC Streaming",
     ],
     desc: "Designed and engineered enterprise services showcase with server components streaming, zero runtime layout shift (0.00 CLS), and 100 Lighthouse performance scores under heavy corporate traffic.",
     link: "https://ambienceinfosys.com.np/",
@@ -59,8 +59,8 @@ const featuredPlatforms = [
     subtitle: "Multilingual Global Academic Directory",
     image: rakminaImg,
     tags: [
-      "Laravel",
-      "PostgreSQL tsvector",
+      "Next.js",
+      "MariaDB",
       "GIN Search Index",
       "i18n (8 Locales)",
     ],
@@ -74,10 +74,10 @@ const featuredPlatforms = [
     image: gwpImg,
     tags: [
       "Java",
-      "Grails MVC",
-      "Spring Security RBAC",
-      "WCAG 2.1 AA",
-      "MariaDB",
+      "Grails",
+      "HTML",
+      "JavaScript",
+      "MySql",
     ],
     desc: "Constructed accessible, high-trust digital portal uniting 50+ municipal public services for citizens, featuring Spring Security RBAC authorization filters, document intake state machines, and tamper-evident receipt logging.",
     link: "https://github.com/Rames0",
@@ -87,7 +87,7 @@ const featuredPlatforms = [
     title: "Kansai Japanese Language School",
     subtitle: "Academic Advisory & Course Enrollment Portal",
     image: kansaiImg,
-    tags: ["Laravel", "MariaDB", "Tailwind CSS", "Alpine.js"],
+    tags: ["Next.js", "MariaDB", "Tailwind CSS", "Node.js"],
     desc: "Architected frictionless multi-step admissions funnel with client-side field validation, asynchronous document verification, and transactional student intake cohorts.",
     link: "https://kansaijapaneselanguage.com.np/",
   },
@@ -99,6 +99,15 @@ const featuredPlatforms = [
     tags: ["Next.js 16", "Three.js", "WebGL Shaders", "Framer Motion"],
     desc: "Engineered an interactive digital portfolio featuring real-time 3D vertex displacement shaders, compositor-thread motion physics, and strict low-power fallbacks maintaining stable 60fps.",
     link: "https://sammaharjan.com.np/home/",
+  },
+  {
+    category: "EMBEDDABLE DOCUMENT EDITOR",
+    title: "Xoditor",
+    subtitle: "Rich Text, Tables, and Editable HTML",
+    image: xoditorImg,
+    tags: ["Vanilla JavaScript", "CodeMirror", "HTML Source", "Nepali Fonts"],
+    desc: "Built a self-hosted JavaScript document editor for real writing: typography, tables, Nepali fonts, and a CodeMirror HTML source view. One stylesheet and script, HTML in and HTML out, with no API key or hosted account.",
+    link: "https://xoditor.rameshmaharjan.info.np/",
   },
 ];
 
@@ -570,7 +579,7 @@ export default function Home() {
                 className="section-head"
                 tag="01 · SELECTED WORK"
                 title="Web Applications Built by Ramesh Maharjan"
-                lead="Explore my full-stack development work across restaurant POS systems, corporate websites, education portals, and government services."
+                lead="Explore my full-stack development work across restaurant POS systems, corporate websites, education portals, government services, and a browser document editor."
               />
 
               <div className="projects-grid">
