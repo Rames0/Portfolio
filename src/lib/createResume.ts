@@ -20,38 +20,38 @@ export async function createResume() {
 
     // white header with bottom border
     doc.setFillColor(...WH);
-    doc.rect(0, 0, PW, 46, "F");
+    doc.rect(0, 0, PW, 40, "F");
     doc.setDrawColor(...LG);
     doc.setLineWidth(0.4);
-    doc.line(0, 46, PW, 46);
+    doc.line(0, 40, PW, 40);
 
     doc.setTextColor(...K);
     doc.setFont("helvetica", "bold");
     doc.setFontSize(24);
-    doc.text("RAMESH MAHARJAN", PW / 2, 18, {align: "center"});
+    doc.text("RAMESH MAHARJAN", PW / 2, 12, {align: "center"});
 
     doc.setFont("helvetica", "normal");
     doc.setFontSize(12);
     doc.setTextColor(...GR);
-    doc.text("Full-Stack Developer", PW / 2, 26, {align: "center"});
+    doc.text("Full-Stack Developer", PW / 2, 20, {align: "center"});
 
     doc.setFontSize(9.5);
     doc.setTextColor(...GR);
-    doc.text("React  Next.js  Node.js  Java  Grails  Django  PostgreSQL", PW / 2, 33, {align: "center"});
+    doc.text("React  Next.js  Node.js  Java  Grails  Django  PostgreSQL", PW / 2, 27, {align: "center"});
 
     doc.setFontSize(8.5);
     doc.setTextColor(...LG);
     const headerContactText = "mhrjan0@gmail.com   |   Kathmandu, Nepal   |   github.com/Rames0   |   linkedin.com/in/ramesh-mhr";
-    doc.text(headerContactText, PW / 2, 40, {align: "center"});
+    doc.text(headerContactText, PW / 2, 34, {align: "center"});
     const hctw = doc.getTextWidth(headerContactText);
-    doc.link((PW - hctw) / 2, 40 - 3.5, hctw, 4.5, {url: "mailto:mhrjan0@gmail.com"});
+    doc.link((PW - hctw) / 2, 34 - 3.5, hctw, 4.5, {url: "mailto:mhrjan0@gmail.com"});
 
     // sidebar divider (starts after header)
     doc.setFillColor(...LG);
-    doc.rect(SB - 0.5, 46, 0.5, PH - 46, "F");
+    doc.rect(SB - 0.5, 40, 0.5, PH - 40, "F");
 
-    let sy = 52;
-    let my = 52;
+    let sy = 46;
+    let my = 46;
 
     const sectionHeading = (label: string, x: number, y: number, w: number) => {
         doc.setFont("helvetica", "bold");
@@ -106,11 +106,11 @@ export async function createResume() {
     };
 
     const checkMain = (need: number) => {
-        if (my + need > PH - 10) {
+        if (my + need > PH - 5) {
             doc.addPage();
             doc.setFillColor(...LG);
             doc.rect(SB - 0.5, 0, 0.5, PH, "F");
-            my = 14;
+            my = 8;
         }
     };
 
@@ -286,7 +286,7 @@ export async function createResume() {
         {
             title: "Xoditor - Document Editor",
             stack: "Vanilla JavaScript  CodeMirror  HTML  CSS",
-            desc: "Built a self-hosted JavaScript document editor for real writing: typography, tables, Nepali fonts, and a CodeMirror HTML source view. One stylesheet and script, HTML in and HTML out, with no API key or hosted account.",
+            desc: "Built a self-hosted JavaScript document editor for real writing. One stylesheet and script, HTML in and HTML out, with no API key or hosted account.",
         },
     ]).forEach((p) => {
         checkMain(22);
