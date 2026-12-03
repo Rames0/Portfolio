@@ -28,7 +28,7 @@ const featuredPlatforms = [
   {
     category: "HOSPITALITY & REAL-TIME CONCURRENCY",
     title: "Lucazsoft POS",
-    subtitle: "High-Pressure Restaurant Operating Engine",
+    subtitle: "Restaurant ordering and kitchen display",
     image: lucazImg,
     tags: [
       "Next.js",
@@ -36,11 +36,15 @@ const featuredPlatforms = [
       "Node.js WebSockets",
       "Local-First Queue",
     ],
-    desc: "Engineered high-concurrency restaurant point-of-sale architecture with sub-5ms duplex WebSocket kitchen dispatch synchronization, touch-optimized ergonomics, and atomic offline write buffers to withstand intermittent network drops.",
+    role: "Full-stack development",
+    problem: "Kitchen staff need to see orders entered at the counter.",
+    built: "Connected the order screen and kitchen display using WebSockets.",
+    result: "Orders appear on the kitchen display as staff enter them.",
+    caseStudy: "I worked on the handoff between the counter and kitchen. The order screen queues changes during a connection drop so staff can continue entering orders.",
     link: "https://lucazsoft.com/login",
   },
   {
-    category: "ENTERPRISE CORPORATE PLATFORM",
+    category: "BUSINESS WEBSITE",
     title: "Ambience Infosys",
     subtitle: "Corporate Software & Engineering Solutions Portal",
     image: ambienceImg,
@@ -50,7 +54,10 @@ const featuredPlatforms = [
       "TypeScript",
       "Tailwind CSS",
     ],
-    desc: "Designed and engineered enterprise services showcase with server components streaming, zero runtime layout shift (0.00 CLS), and 100 Lighthouse performance scores under heavy corporate traffic.",
+    role: "Frontend development",
+    problem: "Visitors need to understand the company?s services.",
+    built: "Built service pages and an inquiry interface.",
+    result: "Visitors can browse the catalogue and contact the team.",
     link: "https://ambienceinfosys.com.np/",
   },
   {
@@ -58,13 +65,13 @@ const featuredPlatforms = [
     title: "Rakmina Consultancy",
     subtitle: "Multilingual Global Academic Directory",
     image: rakminaImg,
-    tags: [
-      "Next.js",
-      "MariaDB",
-      "GIN Search Index",
-      "i18n (8 Locales)",
-    ],
-    desc: "Constructed an 8-locale international study advisory directory with dynamic header-negotiated translation routes and deep parametric full-text search indexing powered by PostgreSQL tsvector (sub-15ms resolution).",
+    // [CONFIRM RAKMINA DATABASE] before naming a database or index.
+    tags: ["Multilingual routing", "Directory search"],
+    role: "Directory development",
+    problem: "Prospective students need to find study options in their language.",
+    built: "Built multilingual directory views and search.",
+    result: "Students can search listings and read information in their chosen language.",
+    caseStudy: "I worked on the relationship between search and navigation. Locale-specific routes let visitors browse the directory in their selected language and open a listing from search.",
     link: "https://rakmina.nirc.com.np/",
   },
   {
@@ -79,8 +86,11 @@ const featuredPlatforms = [
       "JavaScript",
       "MySql",
     ],
-    desc: "Constructed accessible, high-trust digital portal uniting 50+ municipal public services for citizens, featuring Spring Security RBAC authorization filters, document intake state machines, and tamper-evident receipt logging.",
-    link: "https://github.com/Rames0",
+    role: "Portal development",
+    problem: "Residents need a common entry point for municipal services.",
+    built: "Contributed to service listings and document intake.",
+    result: "Residents can find services and submit documents through the portal.",
+    link: null,
   },
   {
     category: "EDUCATION & ADMISSIONS PORTAL",
@@ -88,7 +98,10 @@ const featuredPlatforms = [
     subtitle: "Academic Advisory & Course Enrollment Portal",
     image: kansaiImg,
     tags: ["Next.js", "MariaDB", "Tailwind CSS", "Node.js"],
-    desc: "Architected frictionless multi-step admissions funnel with client-side field validation, asynchronous document verification, and transactional student intake cohorts.",
+    role: "Admissions development",
+    problem: "Applicants need guidance through course enrollment.",
+    built: "Built a multi-step intake form with field validation.",
+    result: "Applicants receive feedback while completing the form.",
     link: "https://kansaijapaneselanguage.com.np/",
   },
   {
@@ -97,7 +110,10 @@ const featuredPlatforms = [
     subtitle: "Experimental Creative Technologist Folio",
     image: samImg,
     tags: ["Next.js 16", "Three.js", "WebGL Shaders", "Framer Motion"],
-    desc: "Engineered an interactive digital portfolio featuring real-time 3D vertex displacement shaders, compositor-thread motion physics, and strict low-power fallbacks maintaining stable 60fps.",
+    role: "Creative frontend development",
+    problem: "The portfolio needed a distinctive way to present creative work.",
+    built: "Combined typography with interactive Three.js scenes.",
+    result: "Visitors can explore the work through a 3D interface.",
     link: "https://sammaharjan.com.np/home/",
   },
   {
@@ -106,7 +122,10 @@ const featuredPlatforms = [
     subtitle: "Rich Text, Tables, and Editable HTML",
     image: xoditorImg,
     tags: ["Vanilla JavaScript", "CodeMirror", "HTML Source", "Nepali Fonts"],
-    desc: "Built a self-hosted JavaScript document editor for real writing: typography, tables, Nepali fonts, and a CodeMirror HTML source view. One stylesheet and script, HTML in and HTML out, with no API key or hosted account.",
+    role: "Editor development",
+    problem: "Authors need rich text and direct access to the underlying HTML.",
+    built: "Built table editing, Nepali font controls, and a CodeMirror source view.",
+    result: "Authors can edit visually or work directly with HTML in the same editor.",
     link: "https://xoditor.rameshmaharjan.info.np/",
   },
 ];
@@ -558,15 +577,21 @@ export default function Home() {
                       </div>
                       <h3 data-layer="20">{project.title}</h3>
                       <p className="project-sub">{project.subtitle}</p>
-                      <p className="project-desc">{project.desc}</p>
-                      <a
+                      <dl className="case-facts">
+                        <dt>Role</dt><dd>{project.role}</dd>
+                        <dt>Problem</dt><dd>{project.problem}</dd>
+                        <dt>What I built</dt><dd>{project.built}</dd>
+                        <dt>Result</dt><dd>{project.result}</dd>
+                      </dl>
+                      {project.caseStudy && <details><summary>Read case study</summary><p>{project.caseStudy}</p></details>}
+                      {project.link ? <a
                         href={project.link}
                         target="_blank"
                         rel="noreferrer"
                         className="project-link"
                       >
-                        View Project <i className="fa-solid fa-arrow-up-right" />
-                      </a>
+                        View project <i className="fa-solid fa-arrow-up-right" />
+                      </a> : <span>Private project</span>}
                     </div>
                   </article>
                 ))}

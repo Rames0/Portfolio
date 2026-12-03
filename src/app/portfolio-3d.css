@@ -1429,3 +1429,9 @@ html.motion-off .scene-canvas { display: none; }
 [data-theme="light"] .thunder-flash {
   background: radial-gradient(circle at 50% 40%, rgba(255, 255, 255, 0.95), rgba(186, 230, 253, 0.8) 40%, transparent 85%);
 }
+
+.case-facts { margin-block: 1rem; }
+.case-facts dt { color: var(--text); font-weight: 600; }
+.case-facts dd { color: var(--text-2); margin: 0 0 .7rem; }
+.project-body details { margin-bottom: 1rem; }
+.project-body summary { cursor: pointer; }
