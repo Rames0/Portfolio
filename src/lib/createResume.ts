@@ -176,7 +176,7 @@ export async function createResume() {
     sy += 4.2;
     doc.setFont("helvetica", "normal");
     doc.setTextColor(...GR);
-    doc.text("TU University", SML, sy);
+    doc.text("Tribhuvan University, 2025", SML, sy);
     sy += 9;
 
     sy = sectionHeading("Programming Languages", SML, sy, SMW);
@@ -191,11 +191,7 @@ export async function createResume() {
 
     // ── MAIN CONTENT ───────────────────────────────────────────────────────
     my = sectionHeading("Professional Summary", ML, my, MW);
-    const summaryText =
-        "Full-Stack Developer with 1+ year of hands-on experience building resilient web applications. " +
-        "Delivered 6+ production projects spanning government portals, restaurant POS systems, and multi-language " +
-        "consultancy platforms. Proficient across the full stack from React and Next.js UIs to Java/Grails and " +
-        "Node.js backends with optimised relational databases.";
+    const summaryText = "Full-Stack Developer at NIRC Nepal since 2024. My work includes restaurant ordering, multilingual directories, and public-service interfaces.";
     doc.setFont("helvetica", "normal");
     doc.setFontSize(9.5);
     doc.setTextColor(...K);
@@ -242,12 +238,8 @@ export async function createResume() {
     my += 6;
 
     ([
-        "Architected and shipped 6+ production applications across diverse industry verticals.",
-        "Engineered a real-time restaurant POS ensuring immediate order dispatch routing.",
-        "Built a multi-language consultancy platform (8 locales) expanding reach to 10+ countries.",
-        "Optimised query paths and frontend bundle sizes, improving client-side render speeds.",
-        "Introduced CI/CD pipelines automating testing and deployment workflows.",
-        "Developed a government portal digitising 50+ citizen-facing services using Java and Grails.",
+        "Built kitchen order updates for a restaurant POS.",
+        "Contributed to multilingual directory search and public-service interfaces.",
     ] as string[]).forEach((a) => {
         checkMain(8);
         my = bullet(a, ML, my, MW) + 1;
@@ -261,17 +253,17 @@ export async function createResume() {
         {
             title: "Ambience Infosys - Corporate Website",
             stack: "Next.js  Node.js  Tailwind CSS  MariaDB",
-            desc: "Full-featured IT company site with service showcase, testimonials, and CMS. Drove modern brand presence and optimized SEO CMS.",
+            desc: "Full-featured IT company site with service showcase, testimonials, and CMS.",
         },
         {
             title: "Kansai Japanese Language Institute - LMS",
             stack: "Next.js  Node.js  MariaDB",
-            desc: "Course management and student-enrollment platform serving 500+ learners with progress analytics.",
+            desc: "Course management and student-enrollment platform for prospective students.",
         },
         {
             title: "Rakmina Consultancy - Multi-language Platform",
-            stack: "Next.js  MariaDB  i18n (8 locales)",
-            desc: "Internationalised consultancy portal expanding reach across 10+ countries.",
+            stack: "Directory search and localization",
+            desc: "Internationalised consultancy portal for prospective students.",
         },
         {
             title: "Lucazsoft - Restaurant POS System",
@@ -281,7 +273,7 @@ export async function createResume() {
         {
             title: "GWP - Government Web Portal",
             stack: "Java  Grails  JavaScript  HTML  CSS",
-            desc: "Secure, accessible portal consolidating 50+ government services for citizens.",
+            desc: "Public-service directory and document intake.",
         },
         {
             title: "Xoditor - Document Editor",

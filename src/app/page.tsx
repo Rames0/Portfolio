@@ -447,21 +447,14 @@ export default function Home() {
                 </div>
 
                 <h1 className="hero-title">
-                  <span className="title-3d" data-depth>
-                    Architecting
-                  </span>
-                  <span className="title-3d gradient-text" data-depth>
-                    resilient web systems
-                  </span>
-                  <span className="title-3d" data-depth>
-                    with modern craft.
-                  </span>
+                  <span className="title-3d" data-depth>Ramesh Maharjan</span>{" "}
+                  <span className="title-3d gradient-text" data-depth>Full-Stack Developer</span>
                 </h1>
 
                 <ScrollTypewriter
                   as="p"
                   className="hero-sub"
-                  text="I'm Ramesh Maharjan — Full-Stack Developer & UI/UX Designer at NIRC Nepal. I specialize in building high-performance web applications, combining transactional relational data integrity (PostgreSQL & MariaDB ACID row locks) with fluid, human-centered interfaces (Next.js 16, React 19, TypeScript, Tailwind CSS)."
+                  text="Since 2024, I?ve worked at NIRC Nepal on web applications, including a restaurant ordering system and a multilingual study directory. I graduated from Tribhuvan University with a BCA in 2025."
                   speed={16}
                   delay={180}
                 />
@@ -513,55 +506,9 @@ export default function Home() {
             </div>
 
             <div className="container">
-              <ul className="stats-strip" aria-label="Key statistics">
-                <li className="stat-cube" data-reveal="up">
-                  <div className="stat-cube-inner">
-                    <div className="stat-face stat-front">
-                      <span className="val">06+</span>
-                      <span className="desc">Shipped Production Web Applications</span>
-                    </div>
-                    <div className="stat-face stat-back">
-                      <i className="fa-solid fa-rocket" />
-                      <span className="desc">From POS engines to civic portals</span>
-                    </div>
-                  </div>
-                </li>
-                <li className="stat-cube" data-reveal="up">
-                  <div className="stat-cube-inner">
-                    <div className="stat-face stat-front">
-                      <span className="val">BCA</span>
-                      <span className="desc">Tribhuvan University Graduate (2020–2025)</span>
-                    </div>
-                    <div className="stat-face stat-back">
-                      <i className="fa-solid fa-graduation-cap" />
-                      <span className="desc">Bachelor of Computer Applications</span>
-                    </div>
-                  </div>
-                </li>
-                <li className="stat-cube" data-reveal="up">
-                  <div className="stat-cube-inner">
-                    <div className="stat-face stat-front">
-                      <span className="val">2024–</span>
-                      <span className="desc">NIRC Nepal Full-Stack &amp; UI/UX Leadership</span>
-                    </div>
-                    <div className="stat-face stat-back">
-                      <i className="fa-solid fa-briefcase" />
-                      <span className="desc">Nepal Incubation &amp; Research Center</span>
-                    </div>
-                  </div>
-                </li>
-                <li className="stat-cube" data-reveal="up">
-                  <div className="stat-cube-inner">
-                    <div className="stat-face stat-front">
-                      <span className="val">100%</span>
-                      <span className="desc">High-Reliability SLAs &amp; ACID Data Integrity</span>
-                    </div>
-                    <div className="stat-face stat-back">
-                      <i className="fa-solid fa-shield-halved" />
-                      <span className="desc">Zero transaction corruption</span>
-                    </div>
-                  </div>
-                </li>
+              <ul className="stats-strip" aria-label="Background">
+                <li><strong>2024?present</strong><br />Full-Stack Developer at NIRC Nepal</li>
+                <li><strong>2025</strong><br />BCA, Tribhuvan University</li>
               </ul>
             </div>
 
@@ -647,28 +594,7 @@ export default function Home() {
                   </span>
                   <h3>Full-Stack Developer</h3>
                   <p className="journey-org">Nepal Incubation &amp; Research Center (NIRC Nepal)</p>
-                  <ul className="journey-bullets">
-                    <li>
-                      Leading full-stack architecture and UI/UX design across 6+ production web
-                      systems and enterprise client platforms.
-                    </li>
-                    <li>
-                      Architected local-first restaurant POS with sub-5ms duplex WebSocket sync and
-                      zero-loss offline order queues.
-                    </li>
-                    <li>
-                      Engineered multi-locale study advisory directory with PostgreSQL GIN/tsvector
-                      search and sub-15ms query resolution.
-                    </li>
-                    <li>
-                      Designed accessible civic portal unifying 50+ municipal public services using
-                      Java / Grails MVC.
-                    </li>
-                    <li>
-                      Created design tokens and interactive Figma components, translating design
-                      systems into pixel-accurate code.
-                    </li>
-                  </ul>
+                  <p>Contributed to ordering, directory search, and public-service interfaces.</p>
                 </article>
 
                 <article className="journey-card" data-tilt data-tilt-max="6" data-reveal="right">
@@ -678,24 +604,7 @@ export default function Home() {
                   </span>
                   <h3>Bachelor of Computer Applications (BCA)</h3>
                   <p className="journey-org">Tribhuvan University, Nepal</p>
-                  <ul className="journey-bullets">
-                    <li>
-                      Comprehensive graduation curriculum covering Relational Database Management
-                      Systems, normalization, and ACID concurrency.
-                    </li>
-                    <li>
-                      Advanced coursework in Data Structures, Algorithms, Software Engineering
-                      methodologies, and Unix/Linux OS concepts.
-                    </li>
-                    <li>
-                      Engineered practical academic web systems emphasizing W3C standards compliance
-                      and modular software architecture.
-                    </li>
-                    <li>
-                      Solidified theoretical foundations in computer networking, cryptography
-                      protocols, and systems analysis.
-                    </li>
-                  </ul>
+                  <p>Graduated in 2025.</p>
                 </article>
               </div>
             </div>
@@ -763,7 +672,7 @@ export default function Home() {
                 <ScrollTypewriter
                   as="p"
                   className="section-lead"
-                  text="Have a mission-critical platform to architect, an engineering opportunity, or a complex UI/UX challenge? Reach out directly below."
+                  text="Hiring a full-stack developer or curious about a project here? Send me a message."
                   speed={18}
                   delay={100}
                 />
