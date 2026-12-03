@@ -41,8 +41,8 @@ export function PortfolioEntrance({ children }: { children: ReactNode }) {
           <span key={face} className={`cube-face cube-${face}`}>{["RM", "3D", "</>", "{ }", "NP", "UX"][index]}</span>)}
       </div></div>
       <p id="welcome-title" className="intro-title">
-        <span className="intro-line">Creative mind.</span>
-        <span className="intro-line intro-line-accent">Serious impact.</span>
+        <span className="intro-line">Building web apps</span>
+        <span className="intro-line intro-line-accent">in Kathmandu.</span>
       </p>
       <div className="intro-progress-track welcome-countdown" aria-hidden="true"><div className="intro-progress-bar" /></div>
       {canSkip && <button type="button" className="btn btn-outline" onClick={() => setShow(false)}>Skip intro</button>}

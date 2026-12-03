@@ -471,7 +471,7 @@ export default function Home() {
                 <ScrollTypewriter
                   as="p"
                   className="hero-sub"
-                  text="Since 2024, I’ve worked at NIRC Nepal on web applications, including a restaurant ordering system and a multilingual study directory. I graduated from Tribhuvan University with a BCA in 2025."
+                  text="I work at NIRC Nepal, where I’ve built web applications since 2024. I graduated from Tribhuvan University with a BCA in 2025."
                   speed={16}
                   delay={180}
                 />
