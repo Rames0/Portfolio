@@ -9,7 +9,7 @@ npm install
 npm run dev
 ```
 
-Open <http://localhost:3000>. Add `?skip` to bypass the intro or `?motion=off` for a static presentation. The page also respects the device?s reduced-motion setting. Configure EmailJS using the three public settings in [.env.example](.env.example). If delivery fails, the visitor can open a prepared email. Add permissioned quotes to `recommendations` in `src/lib/config.ts` to display the optional section.
+Open <http://localhost:3000>. Add `?skip` to bypass the intro or `?motion=off` for a static presentation. The page also respects the device’s reduced-motion setting. Configure EmailJS using the three public settings in [.env.example](.env.example). If delivery fails, the visitor can open a prepared email. Add permissioned quotes to `recommendations` in `src/lib/config.ts` to display the optional section.
 
 ## Checks
 

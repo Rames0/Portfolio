@@ -59,7 +59,7 @@ const featuredPlatforms = [
       "Tailwind CSS",
     ],
     role: "Full-stack developer",
-    problem: "Visitors need to understand the company?s services.",
+    problem: "Visitors need to understand the company’s services.",
     built: "Built service pages and an inquiry interface.",
     result: "Visitors can browse the catalogue and contact the team.",
     link: "https://ambienceinfosys.com.np/",
@@ -471,7 +471,7 @@ export default function Home() {
                 <ScrollTypewriter
                   as="p"
                   className="hero-sub"
-                  text="Since 2024, I?ve worked at NIRC Nepal on web applications, including a restaurant ordering system and a multilingual study directory. I graduated from Tribhuvan University with a BCA in 2025."
+                  text="Since 2024, I’ve worked at NIRC Nepal on web applications, including a restaurant ordering system and a multilingual study directory. I graduated from Tribhuvan University with a BCA in 2025."
                   speed={16}
                   delay={180}
                 />
@@ -526,7 +526,7 @@ export default function Home() {
 
             <div className="container">
               <ul className="stats-strip" aria-label="Background">
-                <li><strong>2024?present</strong><br />Full-Stack Developer at NIRC Nepal</li>
+                <li><strong>2024–present</strong><br />Full-Stack Developer at NIRC Nepal</li>
                 <li><strong>2025</strong><br />BCA, Tribhuvan University</li>
               </ul>
             </div>
