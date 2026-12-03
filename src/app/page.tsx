@@ -1,7 +1,6 @@
 "use client";
 
 import { FormEvent, useEffect, useState } from "react";
-import emailjs from "@emailjs/browser";
 import { recommendations } from "@/lib/recommendations";
 
 import Image from "next/image";
@@ -331,10 +330,6 @@ export default function Home() {
       return;
     }
 
-    const serviceId = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID;
-    const templateId = process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID;
-    const publicKey = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY;
-
     setIsSubmitting(true);
     setFormStatusType("loading");
     setFormStatus("Sending message via EmailJS…");
@@ -344,36 +339,24 @@ export default function Home() {
     )}&body=${encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`)}`;
 
     try {
-      if (!serviceId || !templateId || !publicKey) {
-        throw new Error("Missing EmailJS environment configuration");
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, email, subject, message, website: formData.get("website") || "" }),
+      });
+      if (response.status === 429) {
+        setFormStatusType("error");
+        setFormStatus("Please wait 10 minutes before sending another message.");
+        setFallbackMailto(mailtoUrl);
+        return;
       }
-
-      await emailjs.send(
-        serviceId,
-        templateId,
-        {
-          name: name,
-          from_name: name,
-          user_name: name,
-          email: email,
-          user_email: email,
-          reply_to: email,
-          from_email: email,
-          subject: subject || "New Portfolio Inquiry",
-          message: message,
-        },
-        publicKey,
-      );
+      if (!response.ok) throw new Error("Delivery failed");
 
       setFormStatusType("success");
       setFallbackMailto(null);
       setFormStatus("✓ Message sent successfully! I will get back to you shortly.");
       form.reset();
-    } catch (err: unknown) {
-      const errObj = err as { status?: number; text?: string; message?: string } | null;
-      const errorText = errObj?.text || errObj?.message || JSON.stringify(err);
-      console.error("EmailJS transmission error:", errorText);
-
+    } catch {
       setFormStatusType("error");
       setFallbackMailto(mailtoUrl);
 

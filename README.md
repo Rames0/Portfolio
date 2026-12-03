@@ -20,3 +20,5 @@ npm run build
 ```
 
 `npm run lint` checks the entire existing `src/` tree. It currently reports formatting issues in unrelated files; `lint:3d` checks the files changed for this integration.
+
+The contact route validates requests and permits three valid attempts per ten minutes. Configure both Upstash REST variables in the hosting environment for atomic limits shared by all function instances. Without them the limit applies per warm process. On hosts other than Vercel and Netlify the fallback bucket is shared. Enable non-browser requests in EmailJS account security and set the server-only EMAILJS_PRIVATE_KEY if private authorization is enabled. Test delivery to the configured template recipient after deployment.
