@@ -1521,3 +1521,16 @@ html.nav-locked, html.nav-locked body { overflow: hidden; overscroll-behavior: n
   .project-card { contain: layout paint; }
   .status-dot { animation: none; }
 }
+
+[data-theme="light"] .intro-overlay { background: #fff; }
+[data-theme="light"] .intro-vignette { display: none; }
+[data-theme="light"] .intro-overlay .intro-title { color: var(--text); }
+[data-theme="light"] .intro-overlay .intro-line-accent,
+[data-theme="light"] .intro-overlay .intro-eyebrow { color: var(--accent); }
+[data-theme="light"] .intro-overlay .intro-progress-track { background: var(--border-strong); }
+[data-theme="light"] .intro-overlay .btn { color: var(--text); background: #fff; border-color: var(--accent); }
+
+@media (hover: none), (pointer: coarse) {
+  .tag-sphere { touch-action: pan-y; cursor: auto; }
+  .tag-sphere-wrap::before { filter: none; }
+}

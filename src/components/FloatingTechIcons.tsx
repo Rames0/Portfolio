@@ -32,6 +32,7 @@ export function FloatingTechIcons() {
     const sphere = sphereRef.current;
     if (!sphere) return;
     const tags = Array.from(sphere.querySelectorAll<HTMLElement>(".tech"));
+    const touch = window.matchMedia("(hover: none), (pointer: coarse)").matches;
     const n = tags.length;
     if (!n) return;
 
@@ -98,7 +99,7 @@ export function FloatingTechIcons() {
 
         el.style.transform = `translate3d(calc(-50% + ${px}px), calc(-50% + ${py}px), ${pz}px) scale(${scale})`;
         el.style.opacity = (0.35 + depth * 0.65).toFixed(3);
-        el.style.zIndex = String(Math.round(depth * 100));
+        if (!touch) el.style.zIndex = String(Math.round(depth * 100));
       }
     }
 
@@ -110,7 +111,12 @@ export function FloatingTechIcons() {
         return;
       }
 
-      const dt = Math.min(0.04, (now - last) / 1000);
+      const elapsed = now - last;
+      if (touch && elapsed < 1000 / 30 - 1) {
+        frame = requestAnimationFrame(loop);
+        return;
+      }
+      const dt = Math.min(0.05, elapsed / 1000);
       last = now;
 
       if (!dragging) {
@@ -125,9 +131,6 @@ export function FloatingTechIcons() {
     }
 
     const onPointerMove = (e: PointerEvent) => {
-      const rect = sphere.getBoundingClientRect();
-      const nx = (e.clientX - rect.left) / rect.width - 0.5;
-      const ny = (e.clientY - rect.top) / rect.height - 0.5;
       if (dragging) {
         const dx = (e.clientX - lastX) * 0.007;
         const dy = -(e.clientY - lastY) * 0.007;
@@ -137,7 +140,10 @@ export function FloatingTechIcons() {
         dragVY = Math.max(-5, Math.min(5, dx * 60));
         lastX = e.clientX;
         lastY = e.clientY;
-      } else {
+      } else if (!touch) {
+        const rect = sphere.getBoundingClientRect();
+        const nx = (e.clientX - rect.left) / rect.width - 0.5;
+        const ny = (e.clientY - rect.top) / rect.height - 0.5;
         // Dynamic reactive acceleration when hovering
         targetVelY = idle.y + nx * 2.5;
         targetVelX = idle.x - ny * 2.0;
@@ -150,7 +156,7 @@ export function FloatingTechIcons() {
     };
 
     const onPointerDown = (e: PointerEvent) => {
-      if (isReducedMotionEnabled()) return;
+      if (touch || isReducedMotionEnabled()) return;
       dragging = true;
       lastX = e.clientX;
       lastY = e.clientY;
@@ -181,7 +187,7 @@ export function FloatingTechIcons() {
           frame = requestAnimationFrame(loop);
         }
       },
-      { rootMargin: "150px" }
+      { rootMargin: touch ? "0px" : "150px" }
     );
     observer.observe(sphere);
 
