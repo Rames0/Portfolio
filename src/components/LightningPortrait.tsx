@@ -50,7 +50,6 @@ export function LightningPortrait({
   const flashRef = useRef<HTMLDivElement>(null);
 
   const [isHovered, setIsHovered] = useState(false);
-  const [thunderActive, setThunderActive] = useState(false);
 
   const mousePos = useRef<{ x: number; y: number } | null>(null);
   const boltsRef = useRef<LightningBolt[]>([]);
@@ -112,7 +111,6 @@ export function LightningPortrait({
 
   // Trigger procedural thunder flash
   const triggerThunderFlash = useCallback(() => {
-    setThunderActive(true);
     const flashEl = flashRef.current;
     if (flashEl) {
       flashEl.style.opacity = "0.75";
@@ -122,7 +120,6 @@ export function LightningPortrait({
           if (flashEl) flashEl.style.opacity = "0.85";
           setTimeout(() => {
             if (flashEl) flashEl.style.opacity = "0";
-            setThunderActive(false);
           }, 70);
         }, 40);
       }, 50);
@@ -346,11 +343,7 @@ export function LightningPortrait({
   return (
     <article
       ref={cardRef}
-      className={`portrait-card lightning-card ${isHovered ? "is-lightning" : ""} ${
-        thunderActive ? "is-thunder-clapping" : ""
-      }`}
-      data-tilt
-      data-tilt-max="14"
+      className={`portrait-card lightning-card ${isHovered ? "is-lightning" : ""}`}
       onPointerEnter={handlePointerEnter}
       onPointerLeave={handlePointerLeave}
       onPointerMove={handlePointerMove}

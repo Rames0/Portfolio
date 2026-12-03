@@ -112,7 +112,7 @@ export function FloatingTechIcons() {
       }
 
       const elapsed = now - last;
-      if (touch && elapsed < 1000 / 30 - 1) {
+      if (touch && !dragging && elapsed < 1000 / 30 - 1) {
         frame = requestAnimationFrame(loop);
         return;
       }
@@ -156,8 +156,10 @@ export function FloatingTechIcons() {
     };
 
     const onPointerDown = (e: PointerEvent) => {
-      if (touch || isReducedMotionEnabled()) return;
+      if (isReducedMotionEnabled()) return;
       dragging = true;
+      dragVX = 0;
+      dragVY = 0;
       lastX = e.clientX;
       lastY = e.clientY;
       sphere.setPointerCapture(e.pointerId);
@@ -196,6 +198,7 @@ export function FloatingTechIcons() {
     sphere.addEventListener("pointerdown", onPointerDown);
     sphere.addEventListener("pointerup", endDrag);
     sphere.addEventListener("pointercancel", endDrag);
+    sphere.addEventListener("lostpointercapture", endDrag);
     window.addEventListener("resize", onResize);
 
     render();
@@ -209,6 +212,7 @@ export function FloatingTechIcons() {
       sphere.removeEventListener("pointerdown", onPointerDown);
       sphere.removeEventListener("pointerup", endDrag);
       sphere.removeEventListener("pointercancel", endDrag);
+      sphere.removeEventListener("lostpointercapture", endDrag);
       window.removeEventListener("resize", onResize);
     };
   }, []);
