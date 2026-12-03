@@ -20,7 +20,7 @@ const AntigravityBackground = dynamic(() => import("@/components/AntigravityBack
 import { ErgonomicMobileDock } from "@/components/ErgonomicMobileDock";
 
 import { PortfolioEntrance } from "@/components/WelcomeLanding";
-import { PortfolioMotion } from "@/components/PortfolioMotion";
+const PortfolioMotion = dynamic(() => import("@/components/PortfolioMotion").then(m => m.PortfolioMotion), { ssr: false });
 import { FloatingTechIcons } from "@/components/FloatingTechIcons";
 import { LightningPortrait } from "@/components/LightningPortrait";
 import { ThemeToggle } from "@/components/ThemeToggle";
@@ -182,29 +182,12 @@ export default function Home() {
     const progress = document.getElementById("scroll-progress");
     const navLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>(".nav-link"));
 
-    let shownProgress = 0;
-    let rafId = 0;
-
-    const onScroll = () => {
-      const winSmooth = (window as unknown as { Smooth?: { state?: { scroll: number; progress: number } } }).Smooth;
-      const S = winSmooth?.state;
-      const y = S ? S.scroll : window.scrollY;
-      if (header) {
-        header.classList.toggle("is-scrolled", y > 10);
-      }
-      const target = S
-        ? S.progress
-        : (() => {
-            const max = document.documentElement.scrollHeight - window.innerHeight;
-            return max > 0 ? Math.min(1, y / max) : 0;
-          })();
-      shownProgress += (target - shownProgress) * 0.15;
-      if (progress) {
-        progress.style.transform = `scaleX(${shownProgress.toFixed(4)})`;
-      }
-      rafId = requestAnimationFrame(onScroll);
+    const updateProgress = () => {
+      const distance = document.documentElement.scrollHeight - window.innerHeight;
+      const fraction = distance > 0 ? Math.min(1, window.scrollY / distance) : 0;
+      header?.classList.toggle("is-scrolled", window.scrollY > 10);
+      if (progress) progress.style.transform = `scaleX(${fraction})`;
     };
-    rafId = requestAnimationFrame(onScroll);
 
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") setMobileMenuOpen(false);
@@ -222,6 +205,7 @@ export default function Home() {
       .filter((section): section is HTMLElement => section !== null);
 
     const updateActiveNav = () => {
+      updateProgress();
       navLinks.forEach((link) => link.removeAttribute("aria-current"));
       const scrollY = window.scrollY;
       const docHeight = document.documentElement.scrollHeight;
@@ -261,7 +245,6 @@ export default function Home() {
     updateActiveNav();
 
     return () => {
-      cancelAnimationFrame(rafId);
       window.removeEventListener("keydown", onKeyDown);
       window.removeEventListener("scroll", updateActiveNav);
     };
@@ -376,7 +359,7 @@ export default function Home() {
       <div id="cursor-glow" className="cursor-glow" aria-hidden="true" />
 
       {/* Tilt, Skew, GSAP Scroll Scenes */}
-      {!reduced && <PortfolioMotion />}
+      {loaded && !reduced && <PortfolioMotion />}
 
       {/* Main Site Container */}
       <div id="site" className="site">
