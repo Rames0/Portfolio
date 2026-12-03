@@ -2,6 +2,7 @@
 
 import { FormEvent, useEffect, useState } from "react";
 import emailjs from "@emailjs/browser";
+import { recommendations } from "@/lib/config";
 import { createResume } from "@/lib/createResume";
 import Image from "next/image";
 import profilePic from "../../public/Profile.jpeg";
@@ -295,6 +296,11 @@ export default function Home() {
     setFallbackMailto(null);
     const form = e.currentTarget;
     const formData = new FormData(form);
+    if (formData.get("website")) {
+      setFormStatusType("error");
+      setFormStatus("Message could not be submitted.");
+      return;
+    }
     const name = String(formData.get("name") || "").trim();
     const email = String(formData.get("email") || "").trim();
     const subject = String(formData.get("subject") || "").trim();
@@ -491,13 +497,13 @@ export default function Home() {
                     <span>Get in Touch</span>
                   </a>
                   <a
-                    href="https://github.com/Rames0"
+                    href="https://github.com/Rames0#js-pinned-items-reorder-container"
                     target="_blank"
                     rel="noreferrer"
                     className="btn btn-ghost btn-3d"
                   >
                     <i className="fa-brands fa-github" />
-                    <span>GitHub</span>
+                    <span>GitHub pinned repositories</span>
                   </a>
                 </div>
               </div>
@@ -679,6 +685,14 @@ export default function Home() {
             </div>
           </section>
 
+          {recommendations.length > 0 && <section className="section" aria-labelledby="recommendations">
+            <div className="container"><h2 id="recommendations">Recommendations</h2>
+              {recommendations.map(({ quote, attribution }) => <figure key={quote}>
+                <blockquote>{quote}</blockquote><figcaption>{attribution}</figcaption>
+              </figure>)}
+            </div>
+          </section>}
+
           {/* ============ CONTACT ============ */}
           <section className="section" id="contact">
             <div className="container contact-grid">
@@ -717,11 +731,11 @@ export default function Home() {
 
                 <div className="social-row">
                   <a
-                    href="https://github.com/Rames0"
+                    href="https://github.com/Rames0#js-pinned-items-reorder-container"
                     target="_blank"
                     rel="noreferrer"
                     className="social-cube"
-                    aria-label="GitHub"
+                    aria-label="GitHub pinned repositories"
                     data-tilt
                     data-tilt-max="20"
                   >
@@ -767,9 +781,10 @@ export default function Home() {
                 data-tilt
                 data-tilt-max="4"
                 data-reveal="right"
-                noValidate
+                aria-busy={isSubmitting}
                 onSubmit={handleFormSubmit}
               >
+                <label hidden>Website<input name="website" tabIndex={-1} autoComplete="off" /></label>
                 <div className="form-row">
                   <div className="form-group">
                     <label htmlFor="user-name">Your Name *</label>
