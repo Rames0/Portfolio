@@ -679,7 +679,7 @@ export default function Home() {
                 {!reduced && <FloatingTechIcons />}
                 <div className="stack-notes">
                   <article className="stack-note"><h3>Proficient</h3><p>Grails, Node.js, React, Next.js, TypeScript, JavaScript, Tailwind CSS</p></article>
-                  <article className="stack-note"><h3>Familiar</h3><p>WebSockets, MariaDB, MySQL, Java, Three.js, CodeMirror, PHP, Python, Laravel, cPanel, and web servers.</p></article>
+                  <article className="stack-note"><h3>Familiar</h3><p>WebSockets, MariaDB, MySQL, PostgreSQL, Java, Three.js, CodeMirror, PHP, Python, Laravel, cPanel, and web servers.</p></article>
                 </div>
               </div>
             </div>

@@ -14,6 +14,7 @@ const technologies = [
   { name: "WebSockets", color: "#06b6d4", icon: "fa-solid fa-bolt" },
   { name: "MariaDB", color: "#4eb4aa", icon: "fa-solid fa-database" },
   { name: "Java", color: "#ff9166", icon: "fa-brands fa-java" },
+  { name: "PostgreSQL", color: "#74a7cf", icon: "fa-solid fa-database" },
   { name: "MySQL", color: "#63b5db", icon: "fa-solid fa-database" },
   { name: "Grails", color: "#8acb70", icon: "fa-solid fa-layer-group" },
   { name: "PHP", color: "#aaa6de", icon: "fa-brands fa-php" },

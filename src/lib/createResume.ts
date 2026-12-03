@@ -149,7 +149,7 @@ export async function createResume() {
     sy = sectionHeading("Technical Skills", SML, sy, SMW);
     ([
         {cat: "Proficient", items: "Grails, Node.js, React, Next.js, TypeScript, JavaScript, Tailwind CSS"},
-        {cat: "Familiar", items: "WebSockets, MariaDB, MySQL, Java, Three.js, CodeMirror, PHP, Python, Laravel, cPanel, web servers"},
+        {cat: "Familiar", items: "WebSockets, MariaDB, MySQL, PostgreSQL, Java, Three.js, CodeMirror, PHP, Python, Laravel, cPanel, web servers"},
     ]).forEach((g) => {
         doc.setFontSize(8.5);
         doc.setFont("helvetica", "bold");
