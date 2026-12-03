@@ -44,6 +44,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
+    images: [{ url: "/opengraph-image", alt: "Ramesh Maharjan, full-stack developer in Kathmandu" }],
     title: "Ramesh Maharjan | Full-Stack Developer",
     description,
   },
@@ -125,7 +126,7 @@ export default function RootLayout({
               image: "https://www.rameshmaharjan.info.np/Profile.jpeg",
               worksFor: { "@type": "Organization", name: "NIRC Nepal" },
               alumniOf: { "@type": "CollegeOrUniversity", name: "Tribhuvan University" },
-              sameAs: ["https://ramesh0.com.np", "https://github.com/Rames0", "https://www.linkedin.com/in/ramesh-mhr-1b0514337"],
+              sameAs: ["https://github.com/Rames0", "https://www.linkedin.com/in/ramesh-mhr-1b0514337"],
             }).replace(/</g, "\\u003c"),
           }}
         />

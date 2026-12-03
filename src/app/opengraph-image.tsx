@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 import { WORK_STATUS } from "@/lib/config";
 
-export const alt = "Ramesh Maharjan - Full-Stack Engineer";
+export const alt = "Ramesh Maharjan - Full-Stack Developer";
 export const size = {
   width: 1200,
   height: 630,
@@ -76,7 +76,7 @@ export default async function Image() {
             marginTop: 20,
           }}
         >
-          Full-Stack Engineer & Creative Technologist
+          Full-Stack Developer at NIRC Nepal
         </div>
       </div>
 
@@ -118,7 +118,7 @@ export default async function Image() {
             Focus
           </span>
           <span style={{ color: "#E3C849", fontSize: 24, fontWeight: "bold" }}>
-            Resilient Backend & Tactical UIs
+            Grails, Node.js and Next.js
           </span>
         </div>
 

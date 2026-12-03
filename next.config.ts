@@ -13,7 +13,7 @@ const nextConfig: NextConfig = {
       source: "/:path*",
       has: [{ type: "host" as const, value: host.replaceAll(".", "\\.") }],
       destination: "https://www.rameshmaharjan.info.np/:path*",
-      permanent: true,
+      statusCode: 301,
     })),
   headers: async () => [
     {
