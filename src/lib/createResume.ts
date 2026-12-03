@@ -189,7 +189,7 @@ export async function createResume() {
 
     // ── MAIN CONTENT ───────────────────────────────────────────────────────
     my = sectionHeading("Professional Summary", ML, my, MW);
-    const summaryText = "Full-Stack Developer at NIRC Nepal since 2024. My work includes restaurant ordering, multilingual directories, and public-service interfaces.";
+    const summaryText = "Full-Stack Developer at NIRC Nepal since 2024. At NIRC Nepal I worked on GWP and Rakmina. My personal projects include restaurant ordering and a browser-based editor.";
     doc.setFont("helvetica", "normal");
     doc.setFontSize(9.5);
     doc.setTextColor(...K);
@@ -236,8 +236,8 @@ export async function createResume() {
     my += 6;
 
     ([
-        "Built kitchen order updates for a restaurant POS.",
-        "Contributed to multilingual directory search and public-service interfaces.",
+        "Developed Rakmina, a multilingual recruitment platform for job seekers and employers.",
+        "Developed GWP with Grails and MySQL for government employees serving citizens.",
     ] as string[]).forEach((a) => {
         checkMain(8);
         my = bullet(a, ML, my, MW) + 1;
@@ -250,32 +250,32 @@ export async function createResume() {
     ([
         {
             title: "Ambience Infosys - Corporate Website",
-            stack: "Next.js  Node.js  Tailwind CSS  MariaDB",
+            stack: "Personal project | Next.js  Node.js  Tailwind CSS  MariaDB",
             desc: "Full-featured IT company site with service showcase, testimonials, and CMS.",
         },
         {
             title: "Kansai Japanese Language Institute - LMS",
-            stack: "Next.js  Node.js  MariaDB",
+            stack: "Personal project | Next.js  Node.js  MariaDB",
             desc: "Course management and student-enrollment platform for prospective students.",
         },
         {
-            title: "Rakmina Consultancy - Multi-language Platform",
-            stack: "Directory search and localization",
-            desc: "Internationalised consultancy portal for prospective students.",
+            title: "Rakmina - Recruitment Platform",
+            stack: "NIRC Nepal | Multilingual navigation and job listings",
+            desc: "Job seekers can browse openings and employers can register to find staff.",
         },
         {
             title: "Restaurant Management System",
-            stack: "Next.js  Node.js  MariaDB  WebSockets",
+            stack: "Personal project | Next.js  Node.js  MariaDB  WebSockets",
             desc: "End-to-end POS with inventory tracking, live order updates, and financial reporting.",
         },
         {
             title: "GWP - Government Public Services Portal",
-            stack: "Grails  MySQL  Java  JavaScript  HTML  CSS",
+            stack: "NIRC Nepal | Grails  MySQL  Java  JavaScript  HTML  CSS",
             desc: "Developed the frontend and backend of a Grails and MySQL portal that government employees use to deliver public services to citizens.",
         },
         {
             title: "Xoditor - Frontend Document Editor",
-            stack: "Vanilla JavaScript  CodeMirror  HTML  CSS",
+            stack: "Personal project | Vanilla JavaScript  CodeMirror  HTML  CSS",
             desc: "Built a JavaScript editor that runs entirely in the browser, with rich-text editing, tables, and a CodeMirror HTML source view.",
         },
     ]).forEach((p) => {

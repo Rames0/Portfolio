@@ -29,6 +29,7 @@ import { ScrollTypewriter } from "@/components/ScrollTypewriter";
 
 const featuredPlatforms = [
   {
+    owner: "Personal project",
     category: "HOSPITALITY & REAL-TIME CONCURRENCY",
     title: "Restaurant Management System",
     subtitle: "Restaurant ordering and kitchen display",
@@ -49,9 +50,9 @@ const featuredPlatforms = [
       reflection: "[ADD: restaurant change you would make and why]",
     },
     link: null,
-    linkNote: "[ADD: restaurant demo URL]",
   },
   {
+    owner: "Personal project",
     category: "BUSINESS WEBSITE",
     title: "Ambience Infosys",
     subtitle: "Corporate Software & Engineering Solutions Portal",
@@ -69,25 +70,26 @@ const featuredPlatforms = [
     link: "https://ambienceinfosys.com.np/",
   },
   {
-    category: "MULTILINGUAL ACADEMIC DIRECTORY",
+    owner: "NIRC Nepal",
+    category: "RECRUITMENT SERVICES",
     title: "Rakmina Consultancy",
-    subtitle: "Multilingual Global Academic Directory",
+    subtitle: "Recruitment and migration services",
     image: rakminaImg,
     // [CONFIRM RAKMINA DATABASE] before naming a database or index.
-    tags: ["Multilingual routing", "Directory search"],
+    tags: ["Multilingual routing", "Job listings"],
     role: "Full-stack developer",
-    problem: "Prospective students need to find study options in their language.",
-    built: "Built multilingual directory views and search.",
-    result: "Students can open a study listing from search and read it in their selected language.",
+    problem: "Job seekers and employers need different ways to get started.",
+    built: "Developed the multilingual recruitment platform.",
+    result: "Job seekers can browse openings, while employers can register to look for staff.",
     caseStudy: {
-      challenge: "Students need to move from search results to a listing in their chosen language.",
-      decision: "I used locale-specific routes for browsing and search. [ADD: Rakmina routing trade-off considered]",
+      challenge: "Job seekers and employers need to find the right registration flow in their language.",
+      decision: "I used locale-specific routes for the recruitment site. [ADD: Rakmina routing trade-off considered]",
       reflection: "[ADD: Rakmina change you would make and why]",
     },
-    link: null,
-    linkNote: "[ADD: Rakmina demo URL]",
+    link: "https://rakmina.lt/en",
   },
   {
+    owner: "NIRC Nepal",
     category: "GOVERNMENT SERVICES",
     title: "GWP | Government Public Services Portal",
     image: gwpImg,
@@ -105,6 +107,7 @@ const featuredPlatforms = [
     link: null,
   },
   {
+    owner: "Personal project",
     category: "EDUCATION & ADMISSIONS PORTAL",
     title: "Kansai Japanese Language School",
     subtitle: "Academic Advisory & Course Enrollment Portal",
@@ -115,9 +118,9 @@ const featuredPlatforms = [
     built: "Built a multi-step intake form with field validation.",
     result: "Applicants see which field needs attention while completing the enrollment form.",
     link: null,
-    linkNote: "[ADD: Kansai demo URL]",
   },
   {
+    owner: "Personal project",
     category: "EXPERIMENTAL 3D & KINETIC WEB",
     title: "Sam Maharjan Creative Folio",
     subtitle: "Experimental Creative Technologist Folio",
@@ -128,9 +131,9 @@ const featuredPlatforms = [
     built: "Combined typography with interactive Three.js scenes.",
     result: "Visitors experience the work through interactive Three.js scenes alongside the portfolio typography.",
     link: null,
-    linkNote: "[ADD: Sam portfolio URL]",
   },
   {
+    owner: "Personal project",
     category: "EMBEDDABLE DOCUMENT EDITOR",
     title: "Xoditor",
     subtitle: "Rich Text, Tables, and Editable HTML",
@@ -147,7 +150,7 @@ const featuredPlatforms = [
 const capabilities = [
   { index: "01", icon: "fa-solid fa-code", title: "Web interfaces", desc: "Built React service pages for Ambience Infosys and a browser editor for Xoditor." },
   { index: "02", icon: "fa-solid fa-microchip", title: "Order updates", desc: "Connected counter orders to the restaurant kitchen display using WebSockets." },
-  { index: "03", icon: "fa-solid fa-language", title: "Multilingual navigation", desc: "Developed directory search and language-specific routes for Rakmina." },
+  { index: "03", icon: "fa-solid fa-language", title: "Multilingual navigation", desc: "Developed language-specific routes for Rakmina’s recruitment site." },
   { index: "04", icon: "fa-solid fa-cube", title: "Creative development", desc: "Used Three.js to bring interactive scenes into a creative portfolio." },
 ];
 
@@ -554,7 +557,7 @@ export default function Home() {
                       />
                     </div>
                     <div className="project-body">
-                      <span className="project-kicker">{project.category}</span>
+                      <span className="project-kicker">{project.owner} &middot; {project.category}</span>
                       <div className="tag-row">
                         {project.tags.map((tag) => (
                           <span key={tag}>{tag}</span>
@@ -580,7 +583,7 @@ export default function Home() {
                         className="project-link"
                       >
                         View project <i className="fa-solid fa-arrow-up-right" />
-                      </a> : <span>{project.linkNote ?? "Private project"}</span>}
+                      </a> : <span>{project.owner === "NIRC Nepal" ? "Private project" : "No public demo linked"}</span>}
                     </div>
                   </article>
                 ))}
@@ -609,9 +612,8 @@ export default function Home() {
                   <h3>Full-Stack Developer</h3>
                   <p className="journey-org">Nepal Incubation &amp; Research Center (NIRC Nepal)</p>
                   <ul className="journey-bullets">
-                    <li>Built WebSocket order updates so kitchen staff can see orders entered at the counter.</li>
-                    <li>Developed multilingual directory search so students can open a study listing in their preferred language.</li>
-                    <li>Implemented portal interfaces with Grails and MySQL so government employees can handle citizen requests.</li>
+                    <li>Developed Rakmina, a multilingual platform for job seekers and employers.</li>
+                    <li>Implemented GWP interfaces with Grails and MySQL so government employees can handle citizen requests.</li>
                   </ul>
                 </article>
 

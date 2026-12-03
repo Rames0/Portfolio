@@ -35,14 +35,14 @@ export function PortfolioEntrance({ children }: { children: ReactNode }) {
       <div className="intro-grid" aria-hidden="true" />
       <div className="intro-vignette" aria-hidden="true" />
       <div className="intro-stage">
-      <p className="intro-eyebrow">Ramesh Maharjan &middot; Full-Stack Developer</p>
+      <p className="intro-eyebrow">Developer portfolio</p>
       <div className="intro-cube-wrap" aria-hidden="true"><div className="intro-cube">
         {["front", "back", "right", "left", "top", "bottom"].map((face, index) =>
           <span key={face} className={`cube-face cube-${face}`}>{["RM", "3D", "</>", "{ }", "NP", "UX"][index]}</span>)}
       </div></div>
       <p id="welcome-title" className="intro-title">
-        <span className="intro-line">Building web apps</span>
-        <span className="intro-line intro-line-accent">in Kathmandu.</span>
+        <span className="intro-line">Ramesh Maharjan</span>
+        <span className="intro-line intro-line-accent">Full-Stack Developer</span>
       </p>
       <div className="intro-progress-track welcome-countdown" aria-hidden="true"><div className="intro-progress-bar" /></div>
       {canSkip && <button type="button" className="btn btn-outline" onClick={() => setShow(false)}>Skip intro</button>}
