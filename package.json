@@ -9,8 +9,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "biome check src",
-    "lint:3d": "biome check src/app/page.tsx src/app/layout.tsx src/app/portfolio-3d.css src/components/AntigravityBackground.tsx src/components/FloatingTechIcons.tsx src/components/HeroTypingIntro.tsx src/components/MotionPreferenceToggle.tsx src/components/PortfolioMotion.tsx src/components/ScrollEffects.tsx src/components/WelcomeLanding.tsx src/lib/useReducedMotion.ts",
-    "format:3d": "biome check --write src/app/page.tsx src/app/layout.tsx src/app/portfolio-3d.css src/components/AntigravityBackground.tsx src/components/FloatingTechIcons.tsx src/components/HeroTypingIntro.tsx src/components/MotionPreferenceToggle.tsx src/components/PortfolioMotion.tsx src/components/ScrollEffects.tsx src/components/WelcomeLanding.tsx src/lib/useReducedMotion.ts",
+    "lint:3d": "biome check src/app/page.tsx src/app/layout.tsx src/app/portfolio-3d.css src/components/AntigravityBackground.tsx src/components/MotionPreferenceToggle.tsx src/components/PortfolioMotion.tsx src/components/ScrollEffects.tsx src/components/WelcomeLanding.tsx src/lib/useReducedMotion.ts",
+    "format:3d": "biome check --write src/app/page.tsx src/app/layout.tsx src/app/portfolio-3d.css src/components/AntigravityBackground.tsx src/components/MotionPreferenceToggle.tsx src/components/PortfolioMotion.tsx src/components/ScrollEffects.tsx src/components/WelcomeLanding.tsx src/lib/useReducedMotion.ts",
     "typecheck": "tsc --noEmit",
     "format": "biome format --write src"
   },

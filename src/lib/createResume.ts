@@ -148,10 +148,8 @@ export async function createResume() {
 
     sy = sectionHeading("Technical Skills", SML, sy, SMW);
     ([
-        {cat: "Frontend", items: "Next.js, React, TypeScript, Tailwind CSS, JavaScript, Html, Css"},
-        {cat: "Backend", items: "Node.js, PHP, Laravel, Java, Grails, Django, REST APIs"},
-        {cat: "Database", items: "PostgreSQL, MariaDB, MySQL"},
-        {cat: "Tools", items: "Git, CI/CD, Linux"},
+        {cat: "Proficient", items: "React, Next.js, TypeScript, JavaScript, Tailwind CSS"},
+        {cat: "Familiar", items: "Node.js, WebSockets, MariaDB, Java, Grails, Three.js, CodeMirror"},
     ]).forEach((g) => {
         doc.setFontSize(8.5);
         doc.setFont("helvetica", "bold");
@@ -180,7 +178,7 @@ export async function createResume() {
     sy += 9;
 
     sy = sectionHeading("Programming Languages", SML, sy, SMW);
-    (["JavaScript", "TypeScript", "Python", "Java", "PHP"] as string[])
+    (["JavaScript", "TypeScript", "Java"] as string[])
         .forEach((lang: string) => {
             doc.setFontSize(8.5);
             doc.setFont("helvetica", "normal");

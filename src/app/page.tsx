@@ -16,7 +16,7 @@ import faviconSvg from "../../public/favicon.svg";
 
 import { AntigravityBackground } from "@/components/AntigravityBackground";
 import { ErgonomicMobileDock } from "@/components/ErgonomicMobileDock";
-import { FloatingTechIcons } from "@/components/FloatingTechIcons";
+
 import { PortfolioEntrance } from "@/components/WelcomeLanding";
 import { LightningPortrait } from "@/components/LightningPortrait";
 import { PortfolioMotion } from "@/components/PortfolioMotion";
@@ -131,30 +131,10 @@ const featuredPlatforms = [
 ];
 
 const capabilities = [
-  {
-    index: "01",
-    icon: "fa-solid fa-code",
-    title: "Modern Web Engineering",
-    desc: "Architecting high-performance web applications using Next.js 16, React 19, TypeScript, and modern Tailwind design systems. Built to endure high traffic with zero layout shifts.",
-  },
-  {
-    index: "02",
-    icon: "fa-solid fa-microchip",
-    title: "Systems & API Architecture",
-    desc: "Engineering scalable application backends with Node.js, Laravel 11, and Java/Grails MVC. Designing duplex WebSockets and resilient offline-first write queues.",
-  },
-  {
-    index: "03",
-    icon: "fa-solid fa-database",
-    title: "Relational Schemas & ACID Locks",
-    desc: "Structuring relational databases with PostgreSQL and MariaDB. Implementing tsvector full-text search, GIN indexes, and row-level locking for zero transaction corruption.",
-  },
-  {
-    index: "04",
-    icon: "fa-solid fa-layer-group",
-    title: "UI/UX Design Systems",
-    desc: "Creating systematic design languages in Figma. Translating tokens into pixel-accurate code with strict adherence to human ergonomics and WCAG 2.1 AA accessibility.",
-  },
+  { index: "01", icon: "fa-solid fa-code", title: "Web interfaces", desc: "Built React service pages for Ambience Infosys and a browser editor for Xoditor." },
+  { index: "02", icon: "fa-solid fa-microchip", title: "Order updates", desc: "Connected counter orders to the Lucazsoft kitchen display using WebSockets." },
+  { index: "03", icon: "fa-solid fa-language", title: "Multilingual navigation", desc: "Developed directory search and language-specific routes for Rakmina." },
+  { index: "04", icon: "fa-solid fa-cube", title: "Creative development", desc: "Used Three.js to bring interactive scenes into a creative portfolio." },
 ];
 
 export default function Home() {
@@ -642,7 +622,7 @@ export default function Home() {
                 className="section-head"
                 tag="03 · CORE DISCIPLINES"
                 title="Full-Stack Development & UI/UX Skills"
-                lead="I build React and Next.js interfaces, develop backend APIs with Laravel and Node.js, and design PostgreSQL and MariaDB databases."
+                lead="Selected contributions from the projects above."
               />
 
               <div className="flip-grid">
@@ -676,10 +656,13 @@ export default function Home() {
                 className="section-head"
                 tag="04 · PRODUCTION TOOLCHAIN"
                 title="Technologies & Development Tools"
-                lead="The tools I use for web development include TypeScript, React, Next.js, Laravel, PostgreSQL, MariaDB, and Figma."
+                lead="This portfolio uses Next.js 16. My project work also spans real-time updates, editing tools, and 3D rendering."
               />
 
-              <FloatingTechIcons />
+              <div className="projects-grid">
+                <article className="project-card project-body"><h3>Proficient</h3><p>React, Next.js, TypeScript, JavaScript, Tailwind CSS</p></article>
+                <article className="project-card project-body"><h3>Familiar</h3><p>Node.js, WebSockets, MariaDB, Java, Grails, Three.js, CodeMirror</p></article>
+              </div>
             </div>
           </section>
 
