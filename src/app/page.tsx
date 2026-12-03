@@ -3,7 +3,7 @@
 import { FormEvent, useEffect, useState } from "react";
 import emailjs from "@emailjs/browser";
 import { recommendations } from "@/lib/recommendations";
-import { createResume } from "@/lib/createResume";
+
 import Image from "next/image";
 import profilePic from "../../public/Profile.jpeg";
 import ambienceImg from "../../public/Ambience.png";
@@ -157,10 +157,16 @@ export default function Home() {
   const [flipped, setFlipped] = useState<string | null>(null);
   const [loaded, setLoaded] = useState(false);
   useEffect(() => {
-    const ready = () => setLoaded(true);
+    let frame = 0;
+    const ready = () => {
+      // Give the browser a paint opportunity before fetching the decorative scene.
+      frame = requestAnimationFrame(() => {
+        frame = requestAnimationFrame(() => setLoaded(true));
+      });
+    };
     if (document.readyState === "complete") ready();
     else window.addEventListener("load", ready, { once: true });
-    return () => window.removeEventListener("load", ready);
+    return () => { window.removeEventListener("load", ready); cancelAnimationFrame(frame); };
   }, []);
 
   const [isDownloadingCV, setIsDownloadingCV] = useState(false);
@@ -284,6 +290,7 @@ export default function Home() {
     setIsDownloadingCV(true);
     setCvError("");
     try {
+      const { createResume } = await import("@/lib/createResume");
       await createResume();
     } catch {
       setCvError("The CV could not be downloaded. Please try again.");
@@ -670,7 +677,7 @@ export default function Home() {
                   <article key={cap.index} className={`flip-card ${flipped === cap.index ? "is-flipped" : ""}`} data-reveal="up">
                     <button className="flip-control" type="button" aria-label={cap.title} aria-expanded={flipped === cap.index} aria-controls={`skill-${cap.index}`} onClick={() => setFlipped(flipped === cap.index ? null : cap.index)} />
                     <div className="flip-inner">
-                      <div className="flip-face flip-front">
+                      <div className="flip-face flip-front" aria-hidden={flipped === cap.index}>
                         <span className="flip-index">{cap.index}</span>
                         <span className="flip-icon">
                           <i className={cap.icon} />
