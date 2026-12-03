@@ -21,8 +21,9 @@ const AntigravityBackground = dynamic(() => import("@/components/AntigravityBack
 import { ErgonomicMobileDock } from "@/components/ErgonomicMobileDock";
 
 import { PortfolioEntrance } from "@/components/WelcomeLanding";
-import { LightningPortrait } from "@/components/LightningPortrait";
 import { PortfolioMotion } from "@/components/PortfolioMotion";
+import { FloatingTechIcons } from "@/components/FloatingTechIcons";
+import { LightningPortrait } from "@/components/LightningPortrait";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { ScrollTypingSectionHeader } from "@/components/ScrollTypingSectionHeader";
 import { ScrollTypewriter } from "@/components/ScrollTypewriter";
@@ -39,7 +40,7 @@ const featuredPlatforms = [
       "Node.js WebSockets",
       "Local-First Queue",
     ],
-    role: "Full-stack development",
+    role: "Full-stack developer",
     problem: "Kitchen staff need to see orders entered at the counter.",
     built: "Connected the order screen and kitchen display using WebSockets.",
     result: "Orders appear on the kitchen display as staff enter them.",
@@ -57,7 +58,7 @@ const featuredPlatforms = [
       "TypeScript",
       "Tailwind CSS",
     ],
-    role: "Frontend development",
+    role: "Full-stack developer",
     problem: "Visitors need to understand the company?s services.",
     built: "Built service pages and an inquiry interface.",
     result: "Visitors can browse the catalogue and contact the team.",
@@ -70,7 +71,7 @@ const featuredPlatforms = [
     image: rakminaImg,
     // [CONFIRM RAKMINA DATABASE] before naming a database or index.
     tags: ["Multilingual routing", "Directory search"],
-    role: "Directory development",
+    role: "Full-stack developer",
     problem: "Prospective students need to find study options in their language.",
     built: "Built multilingual directory views and search.",
     result: "Students can search listings and read information in their chosen language.",
@@ -78,21 +79,20 @@ const featuredPlatforms = [
     link: "https://rakmina.nirc.com.np/",
   },
   {
-    category: "CIVIC PUBLIC INFRASTRUCTURE",
-    title: "GWP (Government Web Portal)",
-    subtitle: "Consolidated Municipal Digital Administration",
+    category: "GOVERNMENT SERVICES",
+    title: "GWP | Government Public Services Portal",
     image: gwpImg,
     tags: [
       "Java",
       "Grails",
       "HTML",
       "JavaScript",
-      "MySql",
+      "MySQL",
     ],
-    role: "Portal development",
-    problem: "Residents need a common entry point for municipal services.",
-    built: "Contributed to service listings and document intake.",
-    result: "Residents can find services and submit documents through the portal.",
+    role: "Full-stack developer (Grails and MySQL)",
+    problem: "Government employees need a shared workspace to handle citizen requests.",
+    built: "Developed the frontend and backend for the government employee portal.",
+    result: "Government employees use the portal to deliver public services to citizens.",
     link: null,
   },
   {
@@ -101,7 +101,7 @@ const featuredPlatforms = [
     subtitle: "Academic Advisory & Course Enrollment Portal",
     image: kansaiImg,
     tags: ["Next.js", "MariaDB", "Tailwind CSS", "Node.js"],
-    role: "Admissions development",
+    role: "Full-stack developer",
     problem: "Applicants need guidance through course enrollment.",
     built: "Built a multi-step intake form with field validation.",
     result: "Applicants receive feedback while completing the form.",
@@ -113,7 +113,7 @@ const featuredPlatforms = [
     subtitle: "Experimental Creative Technologist Folio",
     image: samImg,
     tags: ["Next.js 16", "Three.js", "WebGL Shaders", "Framer Motion"],
-    role: "Creative frontend development",
+    role: "Full-stack developer",
     problem: "The portfolio needed a distinctive way to present creative work.",
     built: "Combined typography with interactive Three.js scenes.",
     result: "Visitors can explore the work through a 3D interface.",
@@ -125,7 +125,7 @@ const featuredPlatforms = [
     subtitle: "Rich Text, Tables, and Editable HTML",
     image: xoditorImg,
     tags: ["Vanilla JavaScript", "CodeMirror", "HTML Source", "Nepali Fonts"],
-    role: "Editor development",
+    role: "Frontend developer",
     problem: "Authors need rich text and direct access to the underlying HTML.",
     built: "Built table editing, Nepali font controls, and a CodeMirror source view.",
     result: "Authors can edit visually or work directly with HTML in the same editor.",
@@ -510,12 +510,14 @@ export default function Home() {
 
               <div className="hero-visual" data-reveal="right">
                 <div className="portrait-scene" id="portrait-scene">
-                  {reduced ? <Image src={profilePic} alt="Ramesh Maharjan" width={480} height={560} className="portrait-img" priority /> : <LightningPortrait
-                    image={profilePic}
-                    alt="Ramesh Maharjan — Full-Stack Developer"
-                    name="RAMESH MAHARJAN"
-                    location="KATHMANDU, NEPAL"
-                  />}
+                  {reduced ? <figure className="portrait-card">
+                    <div className="portrait-frame">
+                      <Image src={profilePic} alt="Ramesh Maharjan" width={480} height={560} className="portrait-img" priority />
+                    </div>
+                    <figcaption className="portrait-meta">
+                      <strong>RAMESH MAHARJAN</strong><span>KATHMANDU, NEPAL</span>
+                    </figcaption>
+                  </figure> : <LightningPortrait image={profilePic} alt="Ramesh Maharjan" name="RAMESH MAHARJAN" location="KATHMANDU, NEPAL" />}
                   <div className="portrait-orbit orbit-a" aria-hidden="true" />
                   <div className="portrait-orbit orbit-b" aria-hidden="true" />
                 </div>
@@ -543,7 +545,7 @@ export default function Home() {
                 className="section-head"
                 tag="01 · SELECTED WORK"
                 title="Web Applications Built by Ramesh Maharjan"
-                lead="Explore my full-stack development work across restaurant POS systems, corporate websites, education portals, government services, and a browser document editor."
+                lead="My work includes full-stack applications for restaurants, businesses, schools, and government offices, plus Xoditor, a document editor that runs entirely in the browser."
               />
 
               <div className="projects-grid">
@@ -574,7 +576,7 @@ export default function Home() {
                         ))}
                       </div>
                       <h3 data-layer="20">{project.title}</h3>
-                      <p className="project-sub">{project.subtitle}</p>
+                      {project.subtitle && <p className="project-sub">{project.subtitle}</p>}
                       <dl className="case-facts">
                         <dt>Role</dt><dd>{project.role}</dd>
                         <dt>Problem</dt><dd>{project.problem}</dd>
@@ -678,9 +680,12 @@ export default function Home() {
                 lead="This portfolio uses Next.js 16. My project work also spans real-time updates, editing tools, and 3D rendering."
               />
 
-              <div className="projects-grid">
-                <article className="project-card project-body"><h3>Proficient</h3><p>React, Next.js, TypeScript, JavaScript, Tailwind CSS</p></article>
-                <article className="project-card project-body"><h3>Familiar</h3><p>Node.js, WebSockets, MariaDB, Java, Grails, Three.js, CodeMirror</p></article>
+              <div className={reduced ? "stack-notes" : "stack-layout"}>
+                {!reduced && <FloatingTechIcons />}
+                <div className="stack-notes">
+                  <article className="stack-note"><h3>Proficient</h3><p>Grails, Node.js, React, Next.js, TypeScript, JavaScript, Tailwind CSS</p></article>
+                  <article className="stack-note"><h3>Familiar</h3><p>WebSockets, MariaDB, MySQL, Java, Three.js, CodeMirror, PHP, Python, Laravel, cPanel, and web servers.</p></article>
+                </div>
               </div>
             </div>
           </section>
@@ -794,7 +799,7 @@ export default function Home() {
                       autoComplete="name"
                       maxLength={100}
                       required
-                      placeholder="Jane Doe"
+                      placeholder="Your full name"
                     />
                   </div>
                   <div className="form-group">
@@ -806,7 +811,7 @@ export default function Home() {
                       autoComplete="email"
                       maxLength={254}
                       required
-                      placeholder="jane@organization.com"
+                      placeholder="name@example.com"
                     />
                   </div>
                 </div>
@@ -816,7 +821,7 @@ export default function Home() {
                     id="user-subject"
                     name="subject"
                     maxLength={200}
-                    placeholder="Platform inquiry, systems consultation, or project scope"
+                    placeholder="Full-stack developer opportunity"
                   />
                 </div>
                 <div className="form-group">
@@ -827,7 +832,7 @@ export default function Home() {
                     rows={5}
                     maxLength={5000}
                     required
-                    placeholder="Describe your project requirements, timeline, and architectural targets..."
+                    placeholder="Tell me about the role or project, your timeline, and how I can help."
                   />
                 </div>
                 <div className="form-submit-row">

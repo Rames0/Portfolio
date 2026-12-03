@@ -31,9 +31,7 @@ export default async function Image() {
           left: 0,
           right: 0,
           bottom: 0,
-          backgroundImage:
-            "linear-gradient(#2C2E29 2px, transparent 2px), linear-gradient(90deg, #2C2E29 2px, transparent 2px)",
-          backgroundSize: "64px 64px",
+          backgroundColor: "#2C2E29",
           opacity: 0.3,
         }}
       />

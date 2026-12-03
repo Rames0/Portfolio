@@ -37,7 +37,7 @@ export async function createResume() {
 
     doc.setFontSize(9.5);
     doc.setTextColor(...GR);
-    doc.text("React  Next.js  Node.js  Java  Grails  Django  PostgreSQL", PW / 2, 30, {align: "center"});
+    doc.text("Grails  MySQL  React  Next.js  Node.js  Java", PW / 2, 30, {align: "center"});
 
     doc.setFontSize(8.5);
     doc.setTextColor(...LG);
@@ -148,8 +148,8 @@ export async function createResume() {
 
     sy = sectionHeading("Technical Skills", SML, sy, SMW);
     ([
-        {cat: "Proficient", items: "React, Next.js, TypeScript, JavaScript, Tailwind CSS"},
-        {cat: "Familiar", items: "Node.js, WebSockets, MariaDB, Java, Grails, Three.js, CodeMirror"},
+        {cat: "Proficient", items: "Grails, Node.js, React, Next.js, TypeScript, JavaScript, Tailwind CSS"},
+        {cat: "Familiar", items: "WebSockets, MariaDB, MySQL, Java, Three.js, CodeMirror, PHP, Python, Laravel, cPanel, web servers"},
     ]).forEach((g) => {
         doc.setFontSize(8.5);
         doc.setFont("helvetica", "bold");
@@ -178,7 +178,7 @@ export async function createResume() {
     sy += 9;
 
     sy = sectionHeading("Programming Languages", SML, sy, SMW);
-    (["JavaScript", "TypeScript", "Java"] as string[])
+    ["JavaScript", "TypeScript", "Java", "PHP", "Python"]
         .forEach((lang: string) => {
             doc.setFontSize(8.5);
             doc.setFont("helvetica", "normal");
@@ -245,7 +245,7 @@ export async function createResume() {
     my += 5;
 
     checkMain(30);
-    my = sectionHeading("Key Projects", ML, my, MW);
+    my = sectionHeading("Selected Projects", ML, my, MW);
 
     ([
         {
@@ -269,14 +269,14 @@ export async function createResume() {
             desc: "End-to-end POS with inventory tracking, live order updates, and financial reporting.",
         },
         {
-            title: "GWP - Government Web Portal",
-            stack: "Java  Grails  JavaScript  HTML  CSS",
-            desc: "Public-service directory and document intake.",
+            title: "GWP - Government Public Services Portal",
+            stack: "Grails  MySQL  Java  JavaScript  HTML  CSS",
+            desc: "Developed the frontend and backend of a Grails and MySQL portal that government employees use to deliver public services to citizens.",
         },
         {
-            title: "Xoditor - Document Editor",
+            title: "Xoditor - Frontend Document Editor",
             stack: "Vanilla JavaScript  CodeMirror  HTML  CSS",
-            desc: "Built a self-hosted JavaScript document editor for real writing. One stylesheet and script, HTML in and HTML out, with no API key or hosted account.",
+            desc: "Built a JavaScript editor that runs entirely in the browser, with rich-text editing, tables, and a CodeMirror HTML source view.",
         },
     ]).forEach((p) => {
         checkMain(22);

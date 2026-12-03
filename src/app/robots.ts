@@ -7,7 +7,7 @@ export default function robots(): MetadataRoute.Robots {
       allow: "/",
       disallow: ["/api/", "/admin/"],
     },
-    sitemap: "https://rameshmaharjan.info.np/sitemap.xml",
-    host: "https://rameshmaharjan.info.np",
+    sitemap: "https://www.rameshmaharjan.info.np/sitemap.xml",
+    host: "https://www.rameshmaharjan.info.np",
   };
 }

@@ -22,9 +22,7 @@ export default function NotFound() {
       <div
         className="absolute inset-0 opacity-10 pointer-events-none"
         style={{
-          backgroundImage:
-            "linear-gradient(#2C2E29 1px, transparent 1px), linear-gradient(90deg, #2C2E29 1px, transparent 1px)",
-          backgroundSize: "32px 32px",
+          backgroundColor: "#2C2E29",
         }}
         aria-hidden="true"
       />

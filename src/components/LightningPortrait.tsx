@@ -351,7 +351,6 @@ export function LightningPortrait({
       }`}
       data-tilt
       data-tilt-max="14"
-      data-tilt-glare
       onPointerEnter={handlePointerEnter}
       onPointerLeave={handlePointerLeave}
       onPointerMove={handlePointerMove}
@@ -365,7 +364,6 @@ export function LightningPortrait({
           priority
           className="portrait-img"
         />
-        <div className="portrait-scanline" aria-hidden="true" />
 
         {/* Dynamic Lightning Canvas */}
         <canvas

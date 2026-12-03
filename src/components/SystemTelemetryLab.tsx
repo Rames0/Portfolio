@@ -428,9 +428,7 @@ export function SystemTelemetryLab() {
         <div
           className="absolute inset-0 opacity-10 pointer-events-none"
           style={{
-            backgroundImage:
-              "linear-gradient(#F4F3EE 1px, transparent 1px), linear-gradient(90deg, #F4F3EE 1px, transparent 1px)",
-            backgroundSize: "24px 24px",
+            backgroundColor: "#F4F3EE",
           }}
         />
 

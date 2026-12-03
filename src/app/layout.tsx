@@ -4,17 +4,17 @@ import "./portfolio-3d.css";
 import ClientBody from "./ClientBody";
 import { GoogleAnalytics, MicrosoftClarity } from "./analytics";
 
-const description = "Ramesh Maharjan is a full-stack developer at NIRC Nepal. Explore his restaurant POS, multilingual directory, and web interface projects.";
+const description = "Explore Ramesh Maharjan's portfolio. Based in Kathmandu, he builds full-stack applications at NIRC Nepal using Grails, MySQL, Node.js, and Next.js.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://rameshmaharjan.info.np"),
+  metadataBase: new URL("https://www.rameshmaharjan.info.np"),
   title: {
     default: "Ramesh Maharjan | Full-Stack Developer",
     template: "%s | Ramesh Maharjan",
   },
   description,
   keywords: ["Ramesh Maharjan", "Full-Stack Developer Nepal", "NIRC Nepal", "Next.js"],
-  authors: [{ name: "Ramesh Maharjan", url: "https://rameshmaharjan.info.np" }],
+  authors: [{ name: "Ramesh Maharjan", url: "https://www.rameshmaharjan.info.np" }],
   creator: "Ramesh Maharjan",
   publisher: "Ramesh Maharjan",
   formatDetection: {
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "profile",
     locale: "en_US",
-    url: "https://rameshmaharjan.info.np",
+    url: "https://www.rameshmaharjan.info.np",
     siteName: "Ramesh Maharjan — Engineering Portfolio",
     title: "Ramesh Maharjan | Full-Stack Developer",
     description,
@@ -50,7 +50,7 @@ export const metadata: Metadata = {
     description,
   },
   alternates: {
-    canonical: "https://rameshmaharjan.info.np",
+    canonical: "https://www.rameshmaharjan.info.np",
   },
   verification: {
     google: "tBq-YUyYidrrfTTz27-QIGCEGhowp57xv6X4szIFoc8",
@@ -91,7 +91,18 @@ export default function RootLayout({
           id="motion-init"
           dangerouslySetInnerHTML={{
             __html:
-              '(function(){var p=new URLSearchParams(location.search).get("motion");if(p==="off"){document.documentElement.classList.add("motion-off");}else{document.documentElement.classList.remove("motion-off");}})()',
+              `(() => {
+                const root = document.documentElement;
+                const params = new URLSearchParams(location.search);
+                const motionOff = params.get("motion") === "off";
+                root.classList.toggle("motion-off", motionOff);
+                if (location.pathname === "/" && !params.has("skip") && !params.has("static") &&
+                    !motionOff && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+                  root.classList.add("welcome-first");
+                  // Release the page even if the application bundle fails to hydrate.
+                  setTimeout(() => root.classList.remove("welcome-first"), 8000);
+                }
+              })()`,
           }}
         />
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -109,14 +120,14 @@ export default function RootLayout({
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "Person",
-              "@id": "https://rameshmaharjan.info.np/#person",
+              "@id": "https://www.rameshmaharjan.info.np/#person",
               name: "Ramesh Maharjan",
               jobTitle: "Full-Stack Developer",
-              url: "https://rameshmaharjan.info.np",
-              image: "https://rameshmaharjan.info.np/Profile.jpeg",
+              url: "https://www.rameshmaharjan.info.np",
+              image: "https://www.rameshmaharjan.info.np/Profile.jpeg",
               worksFor: { "@type": "Organization", name: "NIRC Nepal" },
               alumniOf: { "@type": "CollegeOrUniversity", name: "Tribhuvan University" },
-              sameAs: ["https://github.com/Rames0", "https://www.linkedin.com/in/ramesh-mhr-1b0514337"],
+              sameAs: ["https://ramesh0.com.np", "https://github.com/Rames0", "https://www.linkedin.com/in/ramesh-mhr-1b0514337"],
             }).replace(/</g, "\\u003c"),
           }}
         />

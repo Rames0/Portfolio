@@ -93,17 +93,6 @@ export function AntigravityBackground() {
       }
       context.restore();
 
-      // Fade the drawing into the page instead of competing with the text.
-      context.save();
-      context.globalCompositeOperation = "destination-in";
-      const fade = context.createLinearGradient(0, 0, width, 0);
-      fade.addColorStop(0, "rgba(0,0,0,0)");
-      fade.addColorStop(0.35, "rgba(0,0,0,0.08)");
-      fade.addColorStop(0.75, "rgba(0,0,0,0.8)");
-      fade.addColorStop(1, "rgba(0,0,0,1)");
-      context.fillStyle = fade;
-      context.fillRect(0, 0, width, height);
-      context.restore();
     };
 
     const resize = () => {

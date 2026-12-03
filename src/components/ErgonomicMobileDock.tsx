@@ -13,16 +13,6 @@ export function ErgonomicMobileDock() {
 
   const isDark = theme === "dark";
 
-  const handleToggle = () => {
-    toggleTheme();
-    if (typeof window !== "undefined") {
-      window.dispatchEvent(
-        new CustomEvent("theme:change", {
-          detail: { theme: isDark ? "light" : "dark" },
-        }),
-      );
-    }
-  };
 
   return (
     <nav className="mobile-dock" aria-label="Mobile navigation dock">
@@ -41,7 +31,7 @@ export function ErgonomicMobileDock() {
       {mounted && (
         <button
           type="button"
-          onClick={handleToggle}
+          onClick={toggleTheme}
           className="dock-theme-btn"
           aria-label={isDark ? "Switch to Light Mode" : "Switch to Dark Mode"}
         >

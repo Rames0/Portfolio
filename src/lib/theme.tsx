@@ -1,13 +1,15 @@
 "use client";
 
 import React, { createContext, useContext, useEffect, useState } from "react";
+import { flushSync } from "react-dom";
+import { isReducedMotionEnabled } from "./useReducedMotion";
 import { soundEngine } from "@/lib/haptics";
 
 export type Theme = "dark" | "light";
 
 interface ThemeContextType {
   theme: Theme;
-  toggleTheme: () => void;
+  toggleTheme: (event: React.MouseEvent<HTMLButtonElement>) => void;
   setTheme: (theme: Theme) => void;
 }
 
@@ -17,7 +19,7 @@ const STORAGE_KEY = "ramesh_portfolio_theme";
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [theme, setThemeState] = useState<Theme>("dark");
-  const [mounted, setMounted] = useState(false);
+  const switching = React.useRef(false);
 
   useEffect(() => {
     // Read saved preference or system preference
@@ -35,7 +37,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 
     setThemeState(initial);
     applyTheme(initial);
-    setMounted(true);
+
   }, []);
 
   const applyTheme = (t: Theme) => {
@@ -54,15 +56,42 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const setTheme = (t: Theme) => {
     setThemeState(t);
     applyTheme(t);
+    window.dispatchEvent(new CustomEvent("theme:change", { detail: { theme: t } }));
     try {
       localStorage.setItem(STORAGE_KEY, t);
     } catch {}
   };
 
-  const toggleTheme = () => {
+  const toggleTheme = (event: React.MouseEvent<HTMLButtonElement>) => {
+    if (switching.current) return;
     const next = theme === "dark" ? "light" : "dark";
-    setTheme(next);
     soundEngine.modeSwitch();
+    if (isReducedMotionEnabled()) {
+      setTheme(next);
+      return;
+    }
+    const root = document.documentElement;
+    if (typeof document.startViewTransition !== "function") {
+      root.classList.add("theme-fade");
+      setTheme(next);
+      window.setTimeout(() => root.classList.remove("theme-fade"), 400);
+      return;
+    }
+
+    const bounds = event.currentTarget.getBoundingClientRect();
+    const x = event.detail ? event.clientX : bounds.left + bounds.width / 2;
+    const y = event.detail ? event.clientY : bounds.top + bounds.height / 2;
+    const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    switching.current = true;
+    const transition = document.startViewTransition(() => flushSync(() => setTheme(next)));
+    transition.ready.then(() => {
+      const origin = `at ${x}px ${y}px`;
+      root.animate(
+        { clipPath: [`circle(0px ${origin})`, `circle(${radius}px ${origin})`] },
+        { duration: 550, easing: "cubic-bezier(0.33, 0, 0.2, 1)", pseudoElement: "::view-transition-new(root)" },
+      );
+    }).catch(() => {});
+    transition.finished.finally(() => { switching.current = false; });
   };
 
   return (
