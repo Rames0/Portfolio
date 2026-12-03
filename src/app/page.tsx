@@ -44,7 +44,11 @@ const featuredPlatforms = [
     problem: "Kitchen staff need to see orders entered at the counter.",
     built: "Connected the order screen and kitchen display using WebSockets.",
     result: "Counter staff can keep entering orders during a connection drop. The order screen queues their changes.",
-    caseStudy: "I worked on the handoff between the counter and kitchen. The order screen queues changes during a connection drop so staff can continue entering orders.",
+    caseStudy: {
+      challenge: "Counter orders need to reach the kitchen, even when a connection drops.",
+      decision: "I connected the order screen and kitchen display with WebSockets and queued changes locally. [ADD: restaurant sync trade-off considered]",
+      reflection: "[ADD: restaurant change you would make and why]",
+    },
     link: "https://lucazsoft.com/login",
   },
   {
@@ -75,7 +79,11 @@ const featuredPlatforms = [
     problem: "Prospective students need to find study options in their language.",
     built: "Built multilingual directory views and search.",
     result: "Students can open a study listing from search and read it in their selected language.",
-    caseStudy: "I worked on the relationship between search and navigation. Locale-specific routes let visitors browse the directory in their selected language and open a listing from search.",
+    caseStudy: {
+      challenge: "Students need to move from search results to a listing in their chosen language.",
+      decision: "I used locale-specific routes for browsing and search. [ADD: Rakmina routing trade-off considered]",
+      reflection: "[ADD: Rakmina change you would make and why]",
+    },
     link: "https://rakmina.nirc.com.np/",
   },
   {
@@ -583,7 +591,11 @@ export default function Home() {
                         <dt>What I built</dt><dd>{project.built}</dd>
                         <dt>Result</dt><dd>{project.result}</dd>
                       </dl>
-                      {project.caseStudy && <details><summary>Read case study</summary><p>{project.caseStudy}</p></details>}
+                      {project.caseStudy && <details><summary>Read case study</summary><dl className="case-facts">
+                        <dt>Challenge</dt><dd>{project.caseStudy.challenge}</dd>
+                        <dt>Decision</dt><dd>{project.caseStudy.decision}</dd>
+                        <dt>What I’d do differently</dt><dd>{project.caseStudy.reflection}</dd>
+                      </dl></details>}
                       {project.link ? <a
                         href={project.link}
                         target="_blank"
