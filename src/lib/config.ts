@@ -5,6 +5,3 @@ export const WORK_STATUS = {
   color: "#2ba84a",
   colorHex: "#10B981",
 };
-
-// [APPROVED RECOMMENDATION] Add a quote and attribution with permission.
-export const recommendations: { quote: string; attribution: string }[] = [];

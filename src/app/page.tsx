@@ -2,7 +2,7 @@
 
 import { FormEvent, useEffect, useState } from "react";
 import emailjs from "@emailjs/browser";
-import { recommendations } from "@/lib/config";
+import { recommendations } from "@/lib/recommendations";
 import { createResume } from "@/lib/createResume";
 import Image from "next/image";
 import profilePic from "../../public/Profile.jpeg";
