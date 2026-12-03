@@ -716,7 +716,7 @@ export default function Home() {
                   type="button"
                   className="email-copy glass"
                   id="copy-email"
-                  aria-label="Copy email address"
+                  aria-label="Copy mhrjan0@gmail.com"
                   onClick={copyEmail}
                 >
                   <span>

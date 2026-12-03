@@ -16,7 +16,6 @@ export function PortfolioMotion() {
     const isTouch =
       window.matchMedia("(pointer: coarse)").matches ||
       ("ontouchstart" in window && window.innerWidth < 1024);
-    const isMobile = () => window.innerWidth < 860;
 
     const damp = (current: number, target: number, smoothing: number, dt: number) =>
       current + (target - current) * (1 - Math.exp(-smoothing * dt));
@@ -284,173 +283,7 @@ export function PortfolioMotion() {
     /* SCROLL CHOREOGRAPHY (GSAP ScrollTrigger)                           */
     /* ------------------------------------------------------------------ */
     const ctx = gsap.context(() => {
-      const items = document.querySelectorAll<HTMLElement>("[data-reveal]");
-      if (motionOff || !hasGsap) {
-        items.forEach((el) => el.classList.add("is-revealed"));
-        return;
-      }
-
-      const m = isMobile() || isTouch;
-      const SCRUB = m ? 0.35 : 0.85;
-      ScrollTrigger.config({ ignoreMobileResize: true });
-
-      // A. Sections as 3D pages
-      document.querySelectorAll<HTMLElement>("main > .section").forEach((section) => {
-        const inner = section.querySelector<HTMLElement>(".container");
-        if (!inner) return;
-        gsap.set(section, { perspective: m ? 1100 : 1500 });
-        gsap.set(inner, { transformStyle: "preserve-3d", force3D: true });
-
-        // ENTER: hinged at TOP edge
-        gsap.fromTo(
-          inner,
-          {
-            rotateX: m ? -16 : -26,
-            z: m ? -120 : -240,
-            y: m ? 30 : 50,
-            scale: m ? 0.96 : 0.93,
-            opacity: 0.7,
-            transformOrigin: "50% 0%",
-          },
-          {
-            rotateX: 0,
-            z: 0,
-            y: 0,
-            scale: 1,
-            opacity: 1,
-            ease: "none",
-            transformOrigin: "50% 0%",
-            scrollTrigger: {
-              trigger: section,
-              start: "top 100%",
-              end: "top 55%",
-              scrub: SCRUB,
-            },
-          },
-        );
-
-        // EXIT: hinged at BOTTOM edge
-        gsap.fromTo(
-          inner,
-          {
-            rotateX: 0,
-            z: 0,
-            y: 0,
-            scale: 1,
-            opacity: 1,
-            transformOrigin: "50% 100%",
-          },
-          {
-            rotateX: m ? 10 : 18,
-            z: m ? -160 : -360,
-            y: m ? -60 : -120,
-            scale: m ? 0.96 : 0.92,
-            opacity: 0.5,
-            ease: "none",
-            immediateRender: false,
-            transformOrigin: "50% 100%",
-            scrollTrigger: {
-              trigger: section,
-              start: "bottom 40%",
-              end: "bottom -20%",
-              scrub: SCRUB,
-            },
-          },
-        );
-      });
-
-      // D. Hero timeline
-      const hero = document.getElementById("hero");
-      if (hero) {
-        gsap.set(hero, { perspective: 1500 });
-        gsap.set(".hero-grid, .stats-strip", { transformStyle: "preserve-3d", force3D: true });
-        const heroTl = gsap.timeline({
-          scrollTrigger: { trigger: hero, start: "top top", end: "bottom 20%", scrub: 0.8 },
-        });
-        heroTl
-          .to(".hero-copy", { rotateX: 26, z: -420, y: -160, opacity: 0.1, transformOrigin: "50% 0%", ease: "none" }, 0)
-          .to(".portrait-scene", { rotateY: -50, rotateX: 10, z: -420, x: m ? 0 : 220, y: -60, opacity: 0.1, ease: "none" }, 0)
-          .to(".stats-strip", { rotateX: 35, z: -300, y: -120, opacity: 0.15, transformOrigin: "50% 0%", ease: "none" }, 0.25)
-          .to(".title-3d", { z: (i: number) => -160 - i * 100, x: (i: number) => (i - 1) * 110, ease: "none" }, 0);
-      }
-
-      // Section headers
-      document.querySelectorAll<HTMLElement>(".section-head").forEach((head) => {
-        const title = head.querySelector<HTMLElement>(".section-title");
-        const lead = head.querySelector<HTMLElement>(".section-lead");
-        const tag = head.querySelector<HTMLElement>(".section-tag");
-        const tl = gsap.timeline({
-          scrollTrigger: { trigger: head, start: "top 100%", end: "top 65%", scrub: 0.5 },
-        });
-        if (tag) tl.fromTo(tag, { x: -80 }, { x: 0, ease: "none" }, 0);
-        if (title) {
-          tl.fromTo(
-            title,
-            { rotateX: -55, y: 80, z: -160, transformOrigin: "50% 100%", transformPerspective: 900 },
-            { rotateX: 0, y: 0, z: 0, ease: "none" },
-            0.05,
-          );
-        }
-        if (lead) tl.fromTo(lead, { y: 60, z: -80 }, { y: 0, z: 0, ease: "none" }, 0.2);
-      });
-
-      // C. Item fly-ins
-      const dir: Record<string, { y: number; z: number; rotateX: number; rotateY: number; x: number }> = {
-        up: { y: m ? 25 : 40, z: m ? -100 : -220, rotateX: m ? -15 : -32, rotateY: 0, x: 0 },
-        left: { x: m ? 0 : -120, z: m ? -100 : -220, rotateY: m ? 0 : 28, rotateX: m ? -12 : -10, y: m ? 25 : 30 },
-        right: { x: m ? 0 : 120, z: m ? -100 : -220, rotateY: m ? 0 : -28, rotateX: m ? -12 : -10, y: m ? 25 : 30 },
-      };
-      let idx = 0;
-      items.forEach((el) => {
-        if (el.closest("#hero") || el.classList.contains("section-head")) {
-          el.classList.add("is-revealed");
-          return;
-        }
-        const d = dir[el.dataset.reveal || "up"] || dir.up;
-        el.classList.add("is-gsap");
-        gsap.set(el, { transformPerspective: 1200, transformOrigin: "50% 0%", force3D: true });
-        gsap.fromTo(
-          el,
-          { ...d, scale: 0.94, opacity: 0.6 },
-          {
-            x: 0,
-            y: 0,
-            z: 0,
-            rotateX: 0,
-            rotateY: 0,
-            scale: 1,
-            opacity: 1,
-            ease: "none",
-            scrollTrigger: {
-              trigger: el,
-              start: "top 100%",
-              end: "top 72%",
-              scrub: m ? 0.3 : 0.5,
-            },
-          },
-        );
-
-        // B. Continuous drift
-        const speeds = [-7, 4, -5, 6, -3, 5];
-        const speed = m ? 0 : speeds[idx++ % speeds.length];
-        if (speed) {
-          gsap.fromTo(
-            el,
-            { yPercent: 0 },
-            {
-              yPercent: speed,
-              ease: "none",
-              immediateRender: false,
-              scrollTrigger: {
-                trigger: el,
-                start: "top 72%",
-                end: "bottom -20%",
-                scrub: 1.4,
-              },
-            },
-          );
-        }
-      });
+      if (motionOff || !hasGsap) return;
 
       // Project thumbnails parallax
       document.querySelectorAll<HTMLElement>(".project-thumb img").forEach((img) => {
@@ -490,30 +323,6 @@ export function PortfolioMotion() {
         );
       }
 
-      // Tag sphere container swing
-      const sphereWrap = document.querySelector<HTMLElement>(".tag-sphere-wrap");
-      if (sphereWrap) {
-        gsap.fromTo(
-          sphereWrap,
-          { scale: 0.55, rotateY: -90, z: -300, opacity: 0.6, transformPerspective: 1200 },
-          {
-            scale: 1,
-            rotateY: 0,
-            z: 0,
-            opacity: 1,
-            ease: "none",
-            scrollTrigger: {
-              trigger: sphereWrap,
-              start: "top 100%",
-              end: "top 55%",
-              scrub: 0.85,
-            },
-          },
-        );
-      }
-
-      // Keep the footer in normal flow: a bottom-of-page reveal can require
-      // scroll distance beyond the document's end, leaving it displaced.
     });
 
     // Velocity skew on main

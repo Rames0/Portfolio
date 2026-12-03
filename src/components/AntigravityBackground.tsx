@@ -46,7 +46,7 @@ export function AntigravityBackground() {
     let lastTime = 0;
     let elapsed = 0;
     let scroll = window.scrollY;
-    let intro = !document.documentElement.dataset.portfolioEntered;
+    let intro = false;
     let reveal = intro ? 0 : 1;
     const pointer = { x: 0, y: 0, targetX: 0, targetY: 0 };
     let contours: Path2D[] = [];
