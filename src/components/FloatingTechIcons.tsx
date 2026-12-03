@@ -5,7 +5,7 @@ import { isReducedMotionEnabled } from "@/lib/useReducedMotion";
 
 const technologies = [
   { name: "React 19", color: "#61dafb", icon: "fa-brands fa-react" },
-  { name: "Next.js 15", color: "#ffffff", icon: "fa-solid fa-n" },
+  { name: "Next.js 16", color: "#ffffff", icon: "fa-solid fa-n" },
   { name: "TypeScript", color: "#3178c6", icon: "fa-solid fa-code" },
   { name: "Tailwind CSS", color: "#38bdf8", icon: "fa-solid fa-wind" },
   { name: "JavaScript", color: "#f7df1e", icon: "fa-brands fa-js" },
@@ -245,7 +245,7 @@ export function FloatingTechIcons() {
           <i className="fa-solid fa-layer-group" />
           <h3>Modern Full-Stack Architecture</h3>
           <p>
-            React 19 and Next.js 15 App Router on the client, orchestrated with
+            React 19 and Next.js 16 App Router on the client, orchestrated with
             Laravel 11, Node.js, and type-safe REST/WebSocket APIs for reactive
             client-server communication.
           </p>

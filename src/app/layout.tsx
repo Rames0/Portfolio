@@ -5,7 +5,7 @@ import ClientBody from "./ClientBody";
 import { GoogleAnalytics, MicrosoftClarity } from "./analytics";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://ramesh0.com.np"),
+  metadataBase: new URL("https://rameshmaharjan.info.np"),
   title: {
     default: "Ramesh Maharjan | Full-Stack Engineer",
     template: "%s | Ramesh Maharjan",
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     "Enterprise System Architecture",
     "Generative Web UI",
   ],
-  authors: [{ name: "Ramesh Maharjan", url: "https://ramesh0.com.np" }],
+  authors: [{ name: "Ramesh Maharjan", url: "https://rameshmaharjan.info.np" }],
   creator: "Ramesh Maharjan",
   publisher: "Ramesh Maharjan",
   formatDetection: {
@@ -48,7 +48,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "profile",
     locale: "en_US",
-    url: "https://ramesh0.com.np",
+    url: "https://rameshmaharjan.info.np",
     siteName: "Ramesh Maharjan — Engineering Portfolio",
     title: "Ramesh Maharjan | Full-Stack Engineer",
     description:
@@ -63,7 +63,7 @@ export const metadata: Metadata = {
       "Explore my interactive developer portfolio covering resilient backends (Laravel/Django) and tactile web frontends (Next.js/React).",
   },
   alternates: {
-    canonical: "https://ramesh0.com.np",
+    canonical: "https://rameshmaharjan.info.np",
   },
   verification: {
     google: "tBq-YUyYidrrfTTz27-QIGCEGhowp57xv6X4szIFoc8",
@@ -124,31 +124,31 @@ export default function RootLayout({
               "@graph": [
                 {
                   "@type": "ProfilePage",
-                  "@id": "https://ramesh0.com.np/#webpage",
-                  url: "https://ramesh0.com.np",
+                  "@id": "https://rameshmaharjan.info.np/#webpage",
+                  url: "https://rameshmaharjan.info.np",
                   name: "Ramesh Maharjan | Full-Stack Engineer",
                   description:
                     "Portfolio of Ramesh Maharjan, a full-stack developer in Kathmandu specializing in Next.js, React, Laravel, and enterprise architecture.",
-                  isPartOf: { "@id": "https://ramesh0.com.np/#website" },
-                  mainEntity: { "@id": "https://ramesh0.com.np/#person" },
-                  about: { "@id": "https://ramesh0.com.np/#person" },
+                  isPartOf: { "@id": "https://rameshmaharjan.info.np/#website" },
+                  mainEntity: { "@id": "https://rameshmaharjan.info.np/#person" },
+                  about: { "@id": "https://rameshmaharjan.info.np/#person" },
                 },
                 {
                   "@type": "WebSite",
-                  "@id": "https://ramesh0.com.np/#website",
-                  url: "https://ramesh0.com.np",
+                  "@id": "https://rameshmaharjan.info.np/#website",
+                  url: "https://rameshmaharjan.info.np",
                   name: "Ramesh Maharjan - Engineering Portfolio",
-                  publisher: { "@id": "https://ramesh0.com.np/#person" },
+                  publisher: { "@id": "https://rameshmaharjan.info.np/#person" },
                   inLanguage: "en-US",
                 },
                 {
                   "@type": "Person",
-                  "@id": "https://ramesh0.com.np/#person",
+                  "@id": "https://rameshmaharjan.info.np/#person",
                   name: "Ramesh Maharjan",
                   alternateName: "ramesh0",
                   jobTitle: ["Full-Stack Engineer", "Creative Technologist"],
-                  url: "https://ramesh0.com.np",
-                  image: "https://ramesh0.com.np/Profile.jpeg",
+                  url: "https://rameshmaharjan.info.np",
+                  image: "https://rameshmaharjan.info.np/Profile.jpeg",
                   description:
                     "Full-Stack Engineer based in Kathmandu, Nepal. Specialist in React.js, Next.js frontends, and Laravel, Node.js backend architectures.",
                   sameAs: [
@@ -188,20 +188,20 @@ export default function RootLayout({
                 },
                 {
                   "@type": "SoftwareApplication",
-                  "@id": "https://ramesh0.com.np/#speaker-cleaner",
+                  "@id": "https://rameshmaharjan.info.np/#speaker-cleaner",
                   name: "Zero-Harm Acoustic Speaker Cleaner Engine",
                   applicationCategory: "MultimediaApplication",
-                  creator: { "@id": "https://ramesh0.com.np/#person" },
+                  creator: { "@id": "https://rameshmaharjan.info.np/#person" },
                   operatingSystem: "Web",
                   description:
                     "A hardware-safe web utility utilizing Web Audio API algorithms, Butterworth filters, and Helmholtz resonance to eject water and particulate debris from mobile speakers.",
                 },
                 {
                   "@type": "CreativeWork",
-                  "@id": "https://ramesh0.com.np/#gwp-portal",
+                  "@id": "https://rameshmaharjan.info.np/#gwp-portal",
                   name: "GWP - Government Web Portal",
                   genre: "Civic Public Infrastructure",
-                  creator: { "@id": "https://ramesh0.com.np/#person" },
+                  creator: { "@id": "https://rameshmaharjan.info.np/#person" },
                   abstract:
                     "Secure, highly-available centralized portal consolidating 50+ government services for citizens with strict WCAG compliance and RBAC access, built on Java and Grails.",
                   text: "Java, Grails Engine, Spring Security, MariaDB, HTML/CSS",
