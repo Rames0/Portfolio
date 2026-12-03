@@ -31,7 +31,7 @@ import { ScrollTypewriter } from "@/components/ScrollTypewriter";
 const featuredPlatforms = [
   {
     category: "HOSPITALITY & REAL-TIME CONCURRENCY",
-    title: "Lucazsoft POS",
+    title: "Restaurant Management System",
     subtitle: "Restaurant ordering and kitchen display",
     image: lucazImg,
     tags: [
@@ -135,7 +135,7 @@ const featuredPlatforms = [
 
 const capabilities = [
   { index: "01", icon: "fa-solid fa-code", title: "Web interfaces", desc: "Built React service pages for Ambience Infosys and a browser editor for Xoditor." },
-  { index: "02", icon: "fa-solid fa-microchip", title: "Order updates", desc: "Connected counter orders to the Lucazsoft kitchen display using WebSockets." },
+  { index: "02", icon: "fa-solid fa-microchip", title: "Order updates", desc: "Connected counter orders to the restaurant kitchen display using WebSockets." },
   { index: "03", icon: "fa-solid fa-language", title: "Multilingual navigation", desc: "Developed directory search and language-specific routes for Rakmina." },
   { index: "04", icon: "fa-solid fa-cube", title: "Creative development", desc: "Used Three.js to bring interactive scenes into a creative portfolio." },
 ];

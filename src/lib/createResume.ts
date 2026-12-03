@@ -264,7 +264,7 @@ export async function createResume() {
             desc: "Internationalised consultancy portal for prospective students.",
         },
         {
-            title: "Lucazsoft - Restaurant POS System",
+            title: "Restaurant Management System",
             stack: "Next.js  Node.js  MariaDB  WebSockets",
             desc: "End-to-end POS with inventory tracking, live order updates, and financial reporting.",
         },
