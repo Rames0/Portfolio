@@ -43,7 +43,7 @@ const featuredPlatforms = [
     role: "Full-stack developer",
     problem: "Kitchen staff need to see orders entered at the counter.",
     built: "Connected the order screen and kitchen display using WebSockets.",
-    result: "Orders appear on the kitchen display as staff enter them.",
+    result: "Counter staff can keep entering orders during a connection drop. The order screen queues their changes.",
     caseStudy: "I worked on the handoff between the counter and kitchen. The order screen queues changes during a connection drop so staff can continue entering orders.",
     link: "https://lucazsoft.com/login",
   },
@@ -61,7 +61,7 @@ const featuredPlatforms = [
     role: "Full-stack developer",
     problem: "Visitors need to understand the company’s services.",
     built: "Built service pages and an inquiry interface.",
-    result: "Visitors can browse the catalogue and contact the team.",
+    result: "Visitors can open a service description and send the team an inquiry from the same site.",
     link: "https://ambienceinfosys.com.np/",
   },
   {
@@ -74,7 +74,7 @@ const featuredPlatforms = [
     role: "Full-stack developer",
     problem: "Prospective students need to find study options in their language.",
     built: "Built multilingual directory views and search.",
-    result: "Students can search listings and read information in their chosen language.",
+    result: "Students can open a study listing from search and read it in their selected language.",
     caseStudy: "I worked on the relationship between search and navigation. Locale-specific routes let visitors browse the directory in their selected language and open a listing from search.",
     link: "https://rakmina.nirc.com.np/",
   },
@@ -92,7 +92,7 @@ const featuredPlatforms = [
     role: "Full-stack developer (Grails and MySQL)",
     problem: "Government employees need a shared workspace to handle citizen requests.",
     built: "Developed the frontend and backend for the government employee portal.",
-    result: "Government employees use the portal to deliver public services to citizens.",
+    result: "Government employees have one workspace for handling citizen requests.",
     link: null,
   },
   {
@@ -104,7 +104,7 @@ const featuredPlatforms = [
     role: "Full-stack developer",
     problem: "Applicants need guidance through course enrollment.",
     built: "Built a multi-step intake form with field validation.",
-    result: "Applicants receive feedback while completing the form.",
+    result: "Applicants see which field needs attention while completing the enrollment form.",
     link: "https://kansaijapaneselanguage.com.np/",
   },
   {
@@ -116,7 +116,7 @@ const featuredPlatforms = [
     role: "Full-stack developer",
     problem: "The portfolio needed a distinctive way to present creative work.",
     built: "Combined typography with interactive Three.js scenes.",
-    result: "Visitors can explore the work through a 3D interface.",
+    result: "Visitors experience the work through interactive Three.js scenes alongside the portfolio typography.",
     link: "https://sammaharjan.com.np/home/",
   },
   {
@@ -128,7 +128,7 @@ const featuredPlatforms = [
     role: "Frontend developer",
     problem: "Authors need rich text and direct access to the underlying HTML.",
     built: "Built table editing, Nepali font controls, and a CodeMirror source view.",
-    result: "Authors can edit visually or work directly with HTML in the same editor.",
+    result: "Authors can edit a table visually, then switch to its HTML source in the same document.",
     link: "https://xoditor.rameshmaharjan.info.np/",
   },
 ];
