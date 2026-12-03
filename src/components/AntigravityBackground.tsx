@@ -119,9 +119,10 @@ export function AntigravityBackground() {
       light = document.documentElement.getAttribute("data-theme") === "light";
       draw();
     };
+    let heroVisible = true;
     const tick = (time: number) => {
       frame = 0;
-      if (document.hidden || reducedMotion) return;
+      if (document.hidden || reducedMotion || !heroVisible) return;
       // A quiet background needs only 30fps; movement is time based.
       if (time - lastTime >= 1000 / 30) {
         const dt = Math.min((time - lastTime) / 1000, 0.05);
@@ -139,7 +140,7 @@ export function AntigravityBackground() {
       if (frame) cancelAnimationFrame(frame);
       frame = 0;
       lastTime = performance.now();
-      if (!document.hidden && !reducedMotion)
+      if (!document.hidden && !reducedMotion && heroVisible)
         frame = requestAnimationFrame(tick);
       else draw();
     };
@@ -171,6 +172,12 @@ export function AntigravityBackground() {
     resize();
     updateTheme();
     resume();
+    const heroObserver = new IntersectionObserver(([entry]) => {
+      heroVisible = entry.isIntersecting;
+      resume();
+    });
+    const hero = document.getElementById("hero");
+    if (hero) heroObserver.observe(hero);
     const observer = new MutationObserver(updateTheme);
     observer.observe(document.documentElement, {
       attributes: true,
@@ -187,6 +194,7 @@ export function AntigravityBackground() {
     return () => {
       cancelAnimationFrame(frame);
       observer.disconnect();
+      heroObserver.disconnect();
       window.removeEventListener("resize", resize);
       window.removeEventListener("pointermove", onPointerMove);
       window.removeEventListener("scroll", onScroll);

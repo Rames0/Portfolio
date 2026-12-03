@@ -5,8 +5,8 @@
    ===================================================================== */
 
 :root {
-  --bg: #05080f;
-  --bg-2: #0a0f1a;
+  --bg: #000;
+  --bg-2: #000;
   --card: rgba(14, 20, 34, 0.62);
   --card-strong: rgba(14, 20, 34, 0.9);
   --border: rgba(148, 163, 184, 0.14);
@@ -26,7 +26,7 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: auto; -webkit-text-size-adjust: 100%; overflow-x: hidden; }
+html { scroll-behavior: auto; -webkit-text-size-adjust: 100%; overflow-x: clip; }
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
 .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
@@ -90,7 +90,7 @@ button { font-family: inherit; cursor: pointer; }
 .intro-overlay {
   position: fixed; inset: 0; z-index: 1000;
   display: grid; place-items: center;
-  background: radial-gradient(ellipse 80% 60% at 50% 40%, #0e2a2a 0%, #071019 55%, #04070d 100%);
+  background: #000;
   overflow: hidden;
   perspective: 1200px;
 }
@@ -108,7 +108,7 @@ button { font-family: inherit; cursor: pointer; }
 
 .intro-vignette {
   position: absolute; inset: 0;
-  background: radial-gradient(ellipse at center, transparent 40%, rgba(4, 7, 13, 0.85) 100%);
+  background: radial-gradient(ellipse at center, transparent 40%, rgba(0, 0, 0, 0.85) 100%);
 }
 
 .intro-stage {
@@ -271,10 +271,10 @@ button { font-family: inherit; cursor: pointer; }
 }
 
 /* ===================== SITE SHELL ===================== */
-.site { position: relative; z-index: 2; opacity: 0; will-change: transform, opacity; }
+.site { position: relative; z-index: 2; opacity: 0; }
 .site.is-visible { opacity: 1; }
-main { transform-origin: 50% 50%; will-change: transform; }
-main > .section > .container, .hero-grid, .stats-strip { will-change: transform, opacity; backface-visibility: hidden; }
+main { transform-origin: 50% 50%; }
+main > .section > .container, .hero-grid, .stats-strip { backface-visibility: hidden; }
 
 .site-header {
   position: sticky; top: 0; z-index: 200;
@@ -458,7 +458,7 @@ main > .section > .container, .hero-grid, .stats-strip { will-change: transform,
 @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(16,185,129,0.6); } 70% { box-shadow: 0 0 0 10px rgba(16,185,129,0); } 100% { box-shadow: 0 0 0 0 rgba(16,185,129,0); } }
 
 .hero-title { font-size: clamp(2.6rem, 5.6vw, 5.2rem); font-weight: 800; display: flex; flex-direction: column; transform-style: preserve-3d; --px: 0; --py: 0; }
-.title-3d { display: block; transform-style: preserve-3d; will-change: transform; }
+.title-3d { display: block; transform-style: preserve-3d; }
 .hero { --px: 0; --py: 0; }
 /* pointer parallax layered under ScrollTrigger via nested span-free translate on the parent */
 .hero-title .title-3d:nth-child(1) { translate: calc(var(--px) * 10px) calc(var(--py) * 6px); }
@@ -473,7 +473,7 @@ main > .section > .container, .hero-grid, .stats-strip { will-change: transform,
 .portrait-card {
   position: relative; border-radius: 24px; padding: 0.9rem;
   background: var(--card); border: 1px solid var(--border); backdrop-filter: blur(14px);
-  box-shadow: var(--shadow); transform-style: preserve-3d; will-change: transform;
+  box-shadow: var(--shadow); transform-style: preserve-3d;
 }
 .portrait-frame { position: relative; border-radius: 16px; overflow: hidden; aspect-ratio: 4/4.7; transform: translateZ(20px); }
 .portrait-frame img { width: 100%; height: 100%; object-fit: cover; }
@@ -550,7 +550,7 @@ main > .section > .container, .hero-grid, .stats-strip { will-change: transform,
 .project-card {
   display: flex; flex-direction: column; border-radius: var(--radius); overflow: hidden;
   background: var(--card); border: 1px solid var(--border); backdrop-filter: blur(14px);
-  box-shadow: var(--shadow); transform-style: preserve-3d; transition: border-color 0.3s; will-change: transform;
+  box-shadow: var(--shadow); transform-style: preserve-3d; transition: border-color 0.3s;
   position: relative;
 }
 .project-card:hover { border-color: rgba(16,185,129,0.45); }
@@ -575,24 +575,13 @@ main > .section > .container, .hero-grid, .stats-strip { will-change: transform,
 .project-link i { transition: transform 0.3s; }
 .project-link:hover i { transform: translate(3px, -3px); }
 
-/* Tilt wrapper injected by JS: inherits layout of its card so nothing breaks */
-.has-tilt { display: block; }
-.tilt-inner { display: flex; flex-direction: column; width: 100%; height: 100%; border-radius: inherit; transform-style: preserve-3d; will-change: transform; position: relative; }
-.project-card.has-tilt > .tilt-inner, .journey-card.has-tilt > .tilt-inner, .contact-form.has-tilt > .tilt-inner, .stack-note.has-tilt > .tilt-inner, .portrait-card.has-tilt > .tilt-inner { gap: inherit; }
-.contact-form.has-tilt { display: block; padding: 0; }
-.contact-form.has-tilt > .tilt-inner { padding: 1.8rem; gap: 1.1rem; }
-.project-card.has-tilt { display: block; }
-.project-card.has-tilt > .tilt-inner { display: flex; flex-direction: column; }
-.project-card.has-tilt > .tilt-inner > .project-body { flex: 1; }
-.social-cube.has-tilt > .tilt-inner, .brand-logo.has-tilt > .tilt-inner { display: grid; place-items: center; }
-
-/* Glare layer injected by JS (opacity driven by damped hover value) */
+/* The pointer handler promotes only the card currently under the pointer. */
+.tilting { will-change: transform; }
 .tilt-glare {
   position: absolute; inset: 0; pointer-events: none; border-radius: inherit;
-  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgba(255,255,255,0.18), transparent 55%);
-  opacity: 0; z-index: 5; mix-blend-mode: overlay;
+  background: radial-gradient(circle, rgba(255,255,255,.16), transparent 55%);
+  z-index: 1;
 }
-[data-layer] { will-change: transform; }
 
 /* ===================== TIMELINE ===================== */
 .timeline { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2.4rem, 4vw, 5rem); perspective: 1400px; }
@@ -604,7 +593,7 @@ main > .section > .container, .hero-grid, .stats-strip { will-change: transform,
 .journey-card {
   position: relative; padding: 1.8rem; border-radius: var(--radius);
   background: var(--card); border: 1px solid var(--border); backdrop-filter: blur(14px);
-  box-shadow: var(--shadow); transform-style: preserve-3d; will-change: transform;
+  box-shadow: var(--shadow); transform-style: preserve-3d;
 }
 .journey-node {
   position: absolute; top: 2rem; width: 14px; height: 14px; border-radius: 50%; background: var(--accent);
@@ -629,6 +618,7 @@ main > .section > .container, .hero-grid, .stats-strip { will-change: transform,
 .flip-card { height: 280px; perspective: 1100px; cursor: pointer; outline-offset: 6px; }
 .flip-inner { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform 0.85s var(--ease); }
 .flip-card.is-flipped .flip-inner { transform: rotateY(180deg); }
+.flip-card:not([data-animate-flip="true"]) .flip-inner { transition: none; }
 .flip-face {
   position: absolute; inset: 0; border-radius: var(--radius); padding: 1.5rem;
   background: var(--card); border: 1px solid var(--border); backdrop-filter: blur(14px);
@@ -664,7 +654,7 @@ main > .section > .container, .hero-grid, .stats-strip { will-change: transform,
   display: inline-flex; align-items: center; gap: 0.45rem;
   padding: 0.48rem 0.85rem; border-radius: 999px; font-size: 0.82rem; font-weight: 600;
   background: rgba(10, 15, 26, 0.92); border: 1px solid var(--border-strong); color: var(--text);
-  white-space: nowrap; will-change: transform;
+  white-space: nowrap;
   transform-style: preserve-3d;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
@@ -674,7 +664,7 @@ main > .section > .container, .hero-grid, .stats-strip { will-change: transform,
 .tech:hover { border-color: var(--tech-color, var(--accent)); box-shadow: 0 0 20px color-mix(in srgb, var(--tech-color, var(--accent)) 40%, transparent); }
 
 .stack-notes { display: flex; flex-direction: column; gap: 1rem; }
-.stack-note { padding: 1.3rem 1.4rem; border-radius: var(--radius); transform-style: preserve-3d; will-change: transform; }
+.stack-note { padding: 1.3rem 1.4rem; border-radius: var(--radius); transform-style: preserve-3d; }
 .stack-note i { font-size: 1.3rem; color: var(--accent); }
 .stack-note h3 { font-size: 1.05rem; margin: 0.6rem 0 0.4rem; }
 .stack-note p { margin: 0; color: var(--text-2); font-size: 0.88rem; }
@@ -693,11 +683,11 @@ main > .section > .container, .hero-grid, .stats-strip { will-change: transform,
 .social-cube {
   width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center; font-size: 1.15rem;
   background: var(--card); border: 1px solid var(--border-strong); color: var(--text);
-  transform-style: preserve-3d; transition: border-color 0.3s, color 0.3s, box-shadow 0.3s; will-change: transform;
+  transform-style: preserve-3d; transition: border-color 0.3s, color 0.3s, box-shadow 0.3s;
 }
 .social-cube:hover { border-color: var(--accent); color: var(--accent); box-shadow: 0 0 24px rgba(16,185,129,0.35); }
 
-.contact-form { padding: 1.8rem; border-radius: var(--radius); display: flex; flex-direction: column; gap: 1.1rem; transform-style: preserve-3d; will-change: transform; }
+.contact-form { padding: 1.8rem; border-radius: var(--radius); display: flex; flex-direction: column; gap: 1.1rem; transform-style: preserve-3d; }
 .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem; }
 .form-group { display: flex; flex-direction: column; gap: 0.45rem; }
 .form-group label { font-size: 0.8rem; font-weight: 600; color: var(--text-2); letter-spacing: 0.02em; }
@@ -759,7 +749,7 @@ main > .section > .container, .hero-grid, .stats-strip { will-change: transform,
 
 /* ===================== REVEAL ANIMATIONS ===================== */
 /* Default (no GSAP): CSS fallback. With GSAP the .is-gsap class hands control over to ScrollTrigger. */
-[data-reveal] { opacity: 0; will-change: transform, opacity; }
+[data-reveal] { opacity: 0; }
 [data-reveal="up"]    { transform: translateY(50px) rotateX(-12deg); transform-origin: 50% 100%; }
 [data-reveal="left"]  { transform: translateX(-60px) rotateY(18deg); transform-origin: 0 50%; }
 [data-reveal="right"] { transform: translateX(60px) rotateY(-18deg); transform-origin: 100% 50%; }
@@ -1471,4 +1461,63 @@ dialog.intro-overlay:not([open]) { display: none; }
   .theme-fade body, .theme-fade :is(header, nav, button, article, input, textarea) {
     transition: background-color 400ms ease, color 400ms ease, border-color 400ms ease;
   }
+}
+
+#work, #capabilities { content-visibility: auto; }
+#work { contain-intrinsic-block-size: auto 2000px; }
+#capabilities { contain-intrinsic-block-size: auto 560px; }
+.projects-grid { max-width: calc(3600px + 4rem); margin-inline: auto; }
+.project-card { min-width: 0; }
+.project-thumb img { display: block; max-width: 100%; }
+html.nav-locked, html.nav-locked body { overflow: hidden; overscroll-behavior: none; }
+
+@media (max-width: 860px) {
+  :root { --header-space: calc(73px + env(safe-area-inset-top, 0px)); }
+  html { scroll-padding-top: var(--header-space); scroll-padding-bottom: calc(6rem + env(safe-area-inset-bottom, 0px)); }
+  #site { padding-top: var(--header-space); }
+  #site-header {
+    position: fixed; inset: 0 0 auto; z-index: 240;
+    padding-top: env(safe-area-inset-top, 0px);
+    backdrop-filter: none; -webkit-backdrop-filter: none;
+  }
+  #site-header.is-scrolled { background: var(--bg); }
+  .site-nav {
+    position: absolute; top: 100%; max-height: calc(100dvh - var(--header-space) - env(safe-area-inset-bottom, 0px));
+    overflow-y: auto; overscroll-behavior: contain; align-items: stretch;
+  }
+  .site-nav .nav-link { flex-shrink: 0; }
+  .nav-backdrop { z-index: 230; }
+  .mobile-dock { bottom: calc(.75rem + env(safe-area-inset-bottom, 0px)); }
+  #contact { padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px)); }
+  .site-footer { padding-bottom: calc(6rem + env(safe-area-inset-bottom, 0px)); }
+}
+@media (max-width: 600px) {
+  :root { --header-space: calc(65px + env(safe-area-inset-top, 0px)); }
+  #work { contain-intrinsic-block-size: auto 5400px; }
+  #capabilities { contain-intrinsic-block-size: auto 1460px; }
+}
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+  #cursor-glow { display: none; }
+  .projects-grid, .timeline, .flip-grid, .flip-card { perspective: none; }
+  .project-card, .project-thumb, .project-body, .journey-card, .flip-inner { transform-style: flat; }
+  .project-card, .journey-card, .flip-face {
+    background-color: var(--card-strong); backdrop-filter: none; -webkit-backdrop-filter: none;
+  }
+  .project-card:hover .project-thumb img, .flip-card.is-flipped .flip-inner, .flip-back { transform: none; }
+  .flip-inner { transition: none; }
+  .flip-back, .is-flipped .flip-front { visibility: hidden; }
+  .is-flipped .flip-back { visibility: visible; }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .mobile-dock {
+    background-color: var(--card-strong);
+    backdrop-filter: none; -webkit-backdrop-filter: none;
+  }
+  .project-card, .journey-card, .flip-face {
+    box-shadow: 0 4px 14px rgba(0,0,0,.15);
+  }
+  #hero { content-visibility: auto; contain-intrinsic-block-size: auto 1050px; }
+  .project-card { contain: layout paint; }
+  .status-dot { animation: none; }
 }

@@ -152,6 +152,7 @@ const capabilities = [
 
 export default function Home() {
   const reduced = usePrefersReducedMotion();
+  const [lastFlip, setLastFlip] = useState<string | null>(null);
   const [flipped, setFlipped] = useState<string | null>(null);
   const [loaded, setLoaded] = useState(false);
   useEffect(() => {
@@ -181,8 +182,8 @@ export default function Home() {
     const progress = document.getElementById("scroll-progress");
     const navLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>(".nav-link"));
 
+    let distance = 0;
     const updateProgress = () => {
-      const distance = document.documentElement.scrollHeight - window.innerHeight;
       const fraction = distance > 0 ? Math.min(1, window.scrollY / distance) : 0;
       header?.classList.toggle("is-scrolled", window.scrollY > 10);
       if (progress) progress.style.transform = `scaleX(${fraction})`;
@@ -203,64 +204,70 @@ export default function Home() {
       })
       .filter((section): section is HTMLElement => section !== null);
 
+    let offsets: { id: string; top: number }[] = [];
+    const measure = () => {
+      distance = document.documentElement.scrollHeight - innerHeight;
+      offsets = sections.map(section => ({ id: section.id, top: section.getBoundingClientRect().top + scrollY }));
+    };
+    measure();
+    const resize = new ResizeObserver(measure);
+    resize.observe(document.body);
+    sections.forEach(section => resize.observe(section));
+    let frame = 0;
+    let previous = "";
     const updateActiveNav = () => {
-      updateProgress();
-      navLinks.forEach((link) => link.removeAttribute("aria-current"));
-      const scrollY = window.scrollY;
-      const docHeight = document.documentElement.scrollHeight;
-      const winHeight = window.innerHeight;
-
-      if (scrollY + winHeight >= docHeight - 70) {
-        navLinks.forEach((a) => {
-          const active = a.getAttribute("href") === "#contact";
-          a.classList.toggle("is-active", active);
-          if (active) a.setAttribute("aria-current", "location");
-        });
-        return;
-      }
-
-      if (scrollY < 180) {
-        navLinks.forEach((a) => a.classList.remove("is-active"));
-        return;
-      }
-
-      let currentId = "";
-      for (const sec of sections) {
-        const top = sec.getBoundingClientRect().top;
-        if (top <= 140) {
-          currentId = sec.id;
+      frame = 0;
+      const y = window.scrollY;
+      let current = "";
+      if (y >= distance - 70) current = "#contact";
+      else if (y >= 180) {
+        for (const section of offsets) {
+          if (section.top <= y + 140) current = `#${section.id}`;
         }
       }
-
-      navLinks.forEach((a) => {
-        const active = a.getAttribute("href") === `#${currentId}`;
-        a.classList.toggle("is-active", active);
-        if (active) a.setAttribute("aria-current", "location");
-        else a.removeAttribute("aria-current");
-      });
+      updateProgress();
+      if (current === previous) return;
+      previous = current;
+      for (const link of navLinks) {
+        const selected = link.hash === current;
+        link.classList.toggle("is-active", selected);
+        if (selected) link.setAttribute("aria-current", "location");
+        else link.removeAttribute("aria-current");
+      }
     };
-
-    window.addEventListener("scroll", updateActiveNav, { passive: true });
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(updateActiveNav);
+    };
+    window.addEventListener("scroll", schedule, { passive: true });
     updateActiveNav();
 
     return () => {
       window.removeEventListener("keydown", onKeyDown);
-      window.removeEventListener("scroll", updateActiveNav);
+      resize.disconnect();
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", schedule);
     };
   }, []);
+
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const root = document.documentElement;
+    root.classList.add("nav-locked");
+    const mobile = matchMedia("(max-width: 860px)");
+    const resize = () => { if (!mobile.matches) setMobileMenuOpen(false); };
+    mobile.addEventListener("change", resize);
+    return () => {
+      root.classList.remove("nav-locked");
+      mobile.removeEventListener("change", resize);
+    };
+  }, [mobileMenuOpen]);
 
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     e.preventDefault();
     setMobileMenuOpen(false);
-    const winSmooth = (window as unknown as { Smooth?: { scrollTo: (target: string) => void } }).Smooth;
-    if (winSmooth?.scrollTo) {
-      winSmooth.scrollTo(href);
-    } else {
-      const el = document.querySelector(href);
-      if (el) {
-        el.scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
-      }
-    }
+    requestAnimationFrame(() => {
+      document.querySelector(href)?.scrollIntoView({ behavior: reduced ? "instant" : "smooth" });
+    });
     history.replaceState(null, "", href);
     const navLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>(".nav-link"));
     navLinks.forEach((a) => a.classList.toggle("is-active", a.getAttribute("href") === href));
@@ -548,7 +555,8 @@ export default function Home() {
                         alt={`${project.title} screenshot`}
                         width={project.image.width}
                         height={project.image.height}
-                        sizes="(max-width: 640px) 100vw, (max-width: 1080px) 50vw, 33vw"
+                        loading="lazy"
+                        sizes="(max-width: 600px) calc(100vw - 24px), (max-width: 1080px) calc(46vw - 10px), min(1200px, 30vw)"
                         className="object-cover"
                       />
                     </div>
@@ -636,8 +644,8 @@ export default function Home() {
 
               <div className="flip-grid">
                 {capabilities.map((cap) => (
-                  <article key={cap.index} className={`flip-card ${flipped === cap.index ? "is-flipped" : ""}`} data-reveal="up">
-                    <button className="flip-control" type="button" aria-label={cap.title} aria-expanded={flipped === cap.index} aria-controls={`skill-${cap.index}`} onClick={() => setFlipped(flipped === cap.index ? null : cap.index)} />
+                  <article key={cap.index} data-animate-flip={lastFlip === cap.index} className={`flip-card ${flipped === cap.index ? "is-flipped" : ""}`} data-reveal="up">
+                    <button className="flip-control" type="button" aria-label={cap.title} aria-expanded={flipped === cap.index} aria-controls={`skill-${cap.index}`} onClick={() => { setLastFlip(cap.index); setFlipped(flipped === cap.index ? null : cap.index); }} />
                     <div className="flip-inner">
                       <div className="flip-face flip-front" aria-hidden={flipped === cap.index}>
                         <span className="flip-index">{cap.index}</span>

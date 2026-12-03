@@ -9,7 +9,6 @@ export function PortfolioEntrance({ children }: { children: ReactNode }) {
 
   const dismiss = useCallback(() => {
     document.documentElement.classList.remove("welcome-first");
-    try { sessionStorage.setItem("portfolio-intro-seen", "1"); } catch {}
     setShow(false);
   }, []);
 

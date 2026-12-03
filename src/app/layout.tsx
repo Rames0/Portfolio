@@ -60,8 +60,9 @@ export const metadata: Metadata = {
 export const viewport = {
   width: "device-width",
   initialScale: 1,
+  viewportFit: "cover",
   maximumScale: 5,
-  themeColor: "#0a0c10",
+  themeColor: "#000000",
 };
 
 export default function RootLayout({
@@ -95,7 +96,6 @@ export default function RootLayout({
                 const params = new URLSearchParams(location.search);
                 const motionOff = params.get("motion") === "off";
                 root.classList.toggle("motion-off", motionOff);
-                try { if (sessionStorage.getItem("portfolio-intro-seen") === "1") return; } catch {}
                 if (location.pathname === "/" && !params.has("skip") && !params.has("static") &&
                     !motionOff && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
                   root.classList.add("welcome-first");
@@ -104,7 +104,6 @@ export default function RootLayout({
                   setTimeout(() => {
                     if (!root.classList.contains("welcome-first")) return;
                     root.classList.remove("welcome-first");
-                    try { sessionStorage.setItem("portfolio-intro-seen", "1"); } catch {}
                     window.dispatchEvent(new Event("portfolio-intro-end"));
                   }, 3000);
                 }
