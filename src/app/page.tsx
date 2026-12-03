@@ -46,8 +46,6 @@ const featuredPlatforms = [
     result: "Counter staff can keep entering orders during a connection drop. The order screen queues their changes.",
     caseStudy: {
       challenge: "Counter orders need to reach the kitchen, even when a connection drops.",
-      decision: "I connected the order screen and kitchen display with WebSockets and queued changes locally. [ADD: restaurant sync trade-off considered]",
-      reflection: "[ADD: restaurant change you would make and why]",
     },
     link: null,
   },
@@ -83,8 +81,6 @@ const featuredPlatforms = [
     result: "Job seekers can browse openings, while employers can register to look for staff.",
     caseStudy: {
       challenge: "Job seekers and employers need to find the right registration flow in their language.",
-      decision: "I used locale-specific routes for the recruitment site. [ADD: Rakmina routing trade-off considered]",
-      reflection: "[ADD: Rakmina change you would make and why]",
     },
     link: "https://rakmina.lt/en",
   },
@@ -573,8 +569,6 @@ export default function Home() {
                       </dl>
                       {project.caseStudy && <details><summary>Read case study</summary><dl className="case-facts">
                         <dt>Challenge</dt><dd>{project.caseStudy.challenge}</dd>
-                        <dt>Decision</dt><dd>{project.caseStudy.decision}</dd>
-                        <dt>What I’d do differently</dt><dd>{project.caseStudy.reflection}</dd>
                       </dl></details>}
                       {project.link ? <a
                         href={project.link}
@@ -583,7 +577,7 @@ export default function Home() {
                         className="project-link"
                       >
                         View project <i className="fa-solid fa-arrow-up-right" />
-                      </a> : <span>{project.owner === "NIRC Nepal" ? "Private project" : "No public demo linked"}</span>}
+                      </a> : <span>{project.owner === "NIRC Nepal" ? "Private project" : "Private or demo unavailable"}</span>}
                     </div>
                   </article>
                 ))}
@@ -636,7 +630,7 @@ export default function Home() {
               <ScrollTypingSectionHeader
                 className="section-head"
                 tag="03 · CORE DISCIPLINES"
-                title="Full-Stack Development & UI/UX Skills"
+                title="Full-Stack Development Skills"
                 lead="Selected contributions from the projects above."
               />
 
@@ -675,7 +669,7 @@ export default function Home() {
                 lead="This portfolio uses Next.js 16. My project work also spans real-time updates, editing tools, and 3D rendering."
               />
 
-              <div className={reduced ? "stack-notes" : "stack-layout"}>
+              <div className={reduced ? undefined : "stack-layout"}>
                 {!reduced && <FloatingTechIcons />}
                 <div className="stack-notes">
                   <article className="stack-note"><h3>Proficient</h3><p>Grails, Node.js, React, Next.js, TypeScript, JavaScript, Tailwind CSS</p></article>

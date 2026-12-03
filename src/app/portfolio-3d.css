@@ -1440,7 +1440,7 @@ dialog.intro-overlay:not([open]) { display: none; }
 .intro-overlay .intro-stage { padding-bottom: 4.5rem; }
 .intro-overlay .intro-stage > button { position: absolute; bottom: .5rem; }
 .welcome-countdown { width: min(18rem, 65vw); }
-.welcome-countdown .intro-progress-bar { width: 100%; transform-origin: left; animation: welcome-countdown 3.5s linear both; }
+.welcome-countdown .intro-progress-bar { width: 100%; transform-origin: left; animation: welcome-countdown 3s linear both; }
 @keyframes welcome-countdown { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 .flip-card { position: relative; }
 .flip-control { position: absolute; inset: 0; z-index: 1; border-radius: var(--radius); cursor: pointer; background: transparent; border: 0; }

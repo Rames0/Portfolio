@@ -95,11 +95,18 @@ export default function RootLayout({
                 const params = new URLSearchParams(location.search);
                 const motionOff = params.get("motion") === "off";
                 root.classList.toggle("motion-off", motionOff);
+                try { if (sessionStorage.getItem("portfolio-intro-seen") === "1") return; } catch {}
                 if (location.pathname === "/" && !params.has("skip") && !params.has("static") &&
                     !motionOff && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
                   root.classList.add("welcome-first");
                   // Release the page even if the application bundle fails to hydrate.
-                  setTimeout(() => root.classList.remove("welcome-first"), 8000);
+                  root.dataset.introStarted = String(performance.now());
+                  setTimeout(() => {
+                    if (!root.classList.contains("welcome-first")) return;
+                    root.classList.remove("welcome-first");
+                    try { sessionStorage.setItem("portfolio-intro-seen", "1"); } catch {}
+                    window.dispatchEvent(new Event("portfolio-intro-end"));
+                  }, 3000);
                 }
               })()`,
           }}

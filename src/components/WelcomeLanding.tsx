@@ -1,11 +1,17 @@
 "use client";
 
-import { type ReactNode, useEffect, useRef, useState } from "react";
+import { type ReactNode, useCallback, useEffect, useRef, useState } from "react";
 
 export function PortfolioEntrance({ children }: { children: ReactNode }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [show, setShow] = useState(true);
   const [canSkip, setCanSkip] = useState(false);
+
+  const dismiss = useCallback(() => {
+    document.documentElement.classList.remove("welcome-first");
+    try { sessionStorage.setItem("portfolio-intro-seen", "1"); } catch {}
+    setShow(false);
+  }, []);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -18,20 +24,20 @@ export function PortfolioEntrance({ children }: { children: ReactNode }) {
 
     element.showModal();
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const dismiss = () => setShow(false);
+    window.addEventListener("portfolio-intro-end", dismiss);
     preference.addEventListener("change", dismiss);
-    const skip = window.setTimeout(() => setCanSkip(true), 1000);
-    const end = window.setTimeout(dismiss, 3500);
+    const elapsed = performance.now() - Number(root.dataset.introStarted);
+    const skip = window.setTimeout(() => setCanSkip(true), Math.max(0, 1000 - elapsed));
     return () => {
       clearTimeout(skip);
-      clearTimeout(end);
+      window.removeEventListener("portfolio-intro-end", dismiss);
       preference.removeEventListener("change", dismiss);
       element.close();
     };
-  }, [show]);
+  }, [show, dismiss]);
 
   return <>
-    {show && <dialog ref={dialog} className="intro-overlay" aria-labelledby="welcome-title" onCancel={() => setShow(false)}>
+    {show && <dialog ref={dialog} className="intro-overlay" aria-labelledby="welcome-title" onCancel={dismiss}>
       <div className="intro-grid" aria-hidden="true" />
       <div className="intro-vignette" aria-hidden="true" />
       <div className="intro-stage">
@@ -45,7 +51,7 @@ export function PortfolioEntrance({ children }: { children: ReactNode }) {
         <span className="intro-line intro-line-accent">Full-Stack Developer</span>
       </p>
       <div className="intro-progress-track welcome-countdown" aria-hidden="true"><div className="intro-progress-bar" /></div>
-      {canSkip && <button type="button" className="btn btn-outline" onClick={() => setShow(false)}>Skip intro</button>}
+      {canSkip && <button type="button" className="btn btn-outline" onClick={dismiss}>Skip intro</button>}
     </div>
     </dialog>}
     {children}
