@@ -619,7 +619,11 @@ export default function Home() {
                   </span>
                   <h3>Full-Stack Developer</h3>
                   <p className="journey-org">Nepal Incubation &amp; Research Center (NIRC Nepal)</p>
-                  <p>Contributed to ordering, directory search, and public-service interfaces.</p>
+                  <ul className="journey-bullets">
+                    <li>Built WebSocket order updates so kitchen staff can see orders entered at the counter.</li>
+                    <li>Developed multilingual directory search so students can open a study listing in their preferred language.</li>
+                    <li>Implemented portal interfaces with Grails and MySQL so government employees can handle citizen requests.</li>
+                  </ul>
                 </article>
 
                 <article className="journey-card" data-tilt data-tilt-max="6" data-reveal="right">
