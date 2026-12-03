@@ -49,7 +49,8 @@ const featuredPlatforms = [
       decision: "I connected the order screen and kitchen display with WebSockets and queued changes locally. [ADD: restaurant sync trade-off considered]",
       reflection: "[ADD: restaurant change you would make and why]",
     },
-    link: "https://lucazsoft.com/login",
+    link: null,
+    linkNote: "[ADD: restaurant demo URL]",
   },
   {
     category: "BUSINESS WEBSITE",
@@ -84,7 +85,8 @@ const featuredPlatforms = [
       decision: "I used locale-specific routes for browsing and search. [ADD: Rakmina routing trade-off considered]",
       reflection: "[ADD: Rakmina change you would make and why]",
     },
-    link: "https://rakmina.nirc.com.np/",
+    link: null,
+    linkNote: "[ADD: Rakmina demo URL]",
   },
   {
     category: "GOVERNMENT SERVICES",
@@ -113,7 +115,8 @@ const featuredPlatforms = [
     problem: "Applicants need guidance through course enrollment.",
     built: "Built a multi-step intake form with field validation.",
     result: "Applicants see which field needs attention while completing the enrollment form.",
-    link: "https://kansaijapaneselanguage.com.np/",
+    link: null,
+    linkNote: "[ADD: Kansai demo URL]",
   },
   {
     category: "EXPERIMENTAL 3D & KINETIC WEB",
@@ -125,7 +128,8 @@ const featuredPlatforms = [
     problem: "The portfolio needed a distinctive way to present creative work.",
     built: "Combined typography with interactive Three.js scenes.",
     result: "Visitors experience the work through interactive Three.js scenes alongside the portfolio typography.",
-    link: "https://sammaharjan.com.np/home/",
+    link: null,
+    linkNote: "[ADD: Sam portfolio URL]",
   },
   {
     category: "EMBEDDABLE DOCUMENT EDITOR",
@@ -505,13 +509,13 @@ export default function Home() {
                     <span>Get in Touch</span>
                   </a>
                   <a
-                    href="https://github.com/Rames0#js-pinned-items-reorder-container"
+                    href="https://github.com/Rames0"
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                     className="btn btn-ghost btn-3d"
                   >
                     <i className="fa-brands fa-github" />
-                    <span>GitHub pinned repositories</span>
+                    <span>GitHub</span>
                   </a>
                 </div>
               </div>
@@ -599,11 +603,11 @@ export default function Home() {
                       {project.link ? <a
                         href={project.link}
                         target="_blank"
-                        rel="noreferrer"
+                        rel="noopener noreferrer"
                         className="project-link"
                       >
                         View project <i className="fa-solid fa-arrow-up-right" />
-                      </a> : <span>Private project</span>}
+                      </a> : <span>{project.linkNote ?? "Private project"}</span>}
                     </div>
                   </article>
                 ))}
@@ -752,11 +756,11 @@ export default function Home() {
 
                 <div className="social-row">
                   <a
-                    href="https://github.com/Rames0#js-pinned-items-reorder-container"
+                    href="https://github.com/Rames0"
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                     className="social-cube"
-                    aria-label="GitHub pinned repositories"
+                    aria-label="GitHub"
                     data-tilt
                     data-tilt-max="20"
                   >
@@ -765,7 +769,7 @@ export default function Home() {
                   <a
                     href="https://www.linkedin.com/in/ramesh-mhr-1b0514337"
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                     className="social-cube"
                     aria-label="LinkedIn"
                     data-tilt
@@ -773,17 +777,7 @@ export default function Home() {
                   >
                     <i className="fa-brands fa-linkedin-in" />
                   </a>
-                  <a
-                    href="https://twitter.com/rameshdev"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="social-cube"
-                    aria-label="Twitter / X"
-                    data-tilt
-                    data-tilt-max="20"
-                  >
-                    <i className="fa-brands fa-x-twitter" />
-                  </a>
+
                   <a
                     href="mailto:mhrjan0@gmail.com"
                     className="social-cube"

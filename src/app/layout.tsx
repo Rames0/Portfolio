@@ -44,8 +44,6 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    site: "@rameshdev",
-    creator: "@rameshdev",
     title: "Ramesh Maharjan | Full-Stack Developer",
     description,
   },

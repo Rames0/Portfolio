@@ -41,7 +41,7 @@ export async function createResume() {
 
     doc.setFontSize(8.5);
     doc.setTextColor(...LG);
-    const headerContactText = "mhrjan0@gmail.com   |   Kathmandu, Nepal   |   github.com/Rames0   |   linkedin.com/in/ramesh-mhr";
+    const headerContactText = "mhrjan0@gmail.com   |   Kathmandu, Nepal   |   github.com/Rames0";
     doc.text(headerContactText, PW / 2, 37, {align: "center"});
     const hctw = doc.getTextWidth(headerContactText);
     doc.link((PW - hctw) / 2, 37 - 3.5, hctw, 4.5, {url: "mailto:mhrjan0@gmail.com"});
@@ -122,8 +122,8 @@ export async function createResume() {
         {label: "GitHub", val: "github.com/Rames0", url: "https://github.com/Rames0"},
         {
             label: "LinkedIn",
-            val: "linkedin.com/in/ramesh-mhr",
-            url: "https://www.linkedin.com/in/ramesh-mhr-1b0514337/"
+            val: "linkedin.com/in/ramesh-mhr-1b0514337",
+            url: "https://www.linkedin.com/in/ramesh-mhr-1b0514337"
         },
     ]).forEach(({label, val, url}) => {
         doc.setFontSize(8.5);
