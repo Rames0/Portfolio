@@ -1,33 +1,22 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 
-/**
- * Returns false by default so 3D animations, WebGL starfield, GSAP intro,
- * and tilt are always enabled (identical to 3D/js/smooth.js).
- * Only disabled if ?motion=off is explicitly provided.
- */
-export function usePrefersReducedMotion(): boolean {
-  const [reducedMotion, setReducedMotion] = useState(false);
+const query = "(prefers-reduced-motion: reduce)";
 
-  useEffect(() => {
-    setReducedMotion(isReducedMotionEnabled());
-  }, []);
-
-  return reducedMotion;
+export function isReducedMotionEnabled() {
+  return window.matchMedia(query).matches ||
+    new URLSearchParams(window.location.search).get("motion") === "off";
 }
 
-/** Respect explicit motion=off flag. Motion is enabled by default. */
-export function isReducedMotionEnabled(): boolean {
-  if (typeof window === "undefined") return false;
-  const preference = new URLSearchParams(window.location.search).get("motion");
-  return preference === "off";
+function subscribe(update: () => void) {
+  const preference = window.matchMedia(query);
+  preference.addEventListener("change", update);
+  return () => preference.removeEventListener("change", update);
 }
 
-export function useMotionOff(): boolean {
-  const [motionOff, setMotionOff] = useState(false);
-  useEffect(() => {
-    setMotionOff(isReducedMotionEnabled());
-  }, []);
-  return motionOff;
+export function usePrefersReducedMotion() {
+  return useSyncExternalStore(subscribe, isReducedMotionEnabled, () => true);
 }
+
+export const useMotionOff = usePrefersReducedMotion;

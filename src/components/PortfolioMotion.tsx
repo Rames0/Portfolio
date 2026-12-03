@@ -52,11 +52,7 @@ export function PortfolioMotion() {
       lenisInstance = lenis;
       state.lenis = lenis;
 
-      if (!document.documentElement.dataset.portfolioEntered) {
-        lenis.stop();
-      } else {
-        state.locked = false;
-      }
+      state.locked = false;
 
       lenis.on("scroll", (e: { scroll: number; velocity: number }) => {
         state.scroll = e.scroll;
@@ -610,18 +606,6 @@ export function PortfolioMotion() {
         glowRaf = requestAnimationFrame(glowLoop);
       }
     }
-
-    // Flip cards
-    document.querySelectorAll<HTMLElement>(".flip-card").forEach((card) => {
-      const toggle = () => card.classList.toggle("is-flipped");
-      card.addEventListener("click", toggle);
-      card.addEventListener("keydown", (e: KeyboardEvent) => {
-        if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault();
-          toggle();
-        }
-      });
-    });
 
     // Global refresh triggers
     const triggerRefresh = () => {

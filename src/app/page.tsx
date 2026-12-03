@@ -14,7 +14,9 @@ import samImg from "../../public/Sam.png";
 import xoditorImg from "../../public/Xoditor.png";
 import faviconSvg from "../../public/favicon.svg";
 
-import { AntigravityBackground } from "@/components/AntigravityBackground";
+import dynamic from "next/dynamic";
+import { usePrefersReducedMotion } from "@/lib/useReducedMotion";
+const AntigravityBackground = dynamic(() => import("@/components/AntigravityBackground").then(m => m.AntigravityBackground), { ssr: false });
 import { ErgonomicMobileDock } from "@/components/ErgonomicMobileDock";
 
 import { PortfolioEntrance } from "@/components/WelcomeLanding";
@@ -138,6 +140,16 @@ const capabilities = [
 ];
 
 export default function Home() {
+  const reduced = usePrefersReducedMotion();
+  const [flipped, setFlipped] = useState<string | null>(null);
+  const [loaded, setLoaded] = useState(false);
+  useEffect(() => {
+    const ready = () => setLoaded(true);
+    if (document.readyState === "complete") ready();
+    else window.addEventListener("load", ready, { once: true });
+    return () => window.removeEventListener("load", ready);
+  }, []);
+
   const [isDownloadingCV, setIsDownloadingCV] = useState(false);
   const [cvError, setCvError] = useState("");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -246,7 +258,7 @@ export default function Home() {
     } else {
       const el = document.querySelector(href);
       if (el) {
-        el.scrollIntoView({ behavior: "smooth" });
+        el.scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
       }
     }
     history.replaceState(null, "", href);
@@ -351,12 +363,12 @@ export default function Home() {
   return (
     <PortfolioEntrance>
       {/* 3D WebGL Background Canvas & Glow */}
-      <AntigravityBackground />
+      {loaded && !reduced && <AntigravityBackground />}
       <div id="scroll-progress" className="scroll-progress" aria-hidden="true" />
       <div id="cursor-glow" className="cursor-glow" aria-hidden="true" />
 
       {/* Tilt, Skew, GSAP Scroll Scenes */}
-      <PortfolioMotion />
+      {!reduced && <PortfolioMotion />}
 
       {/* Main Site Container */}
       <div id="site" className="site">
@@ -492,12 +504,12 @@ export default function Home() {
 
               <div className="hero-visual" data-reveal="right">
                 <div className="portrait-scene" id="portrait-scene">
-                  <LightningPortrait
+                  {reduced ? <Image src={profilePic} alt="Ramesh Maharjan" width={480} height={560} className="portrait-img" priority /> : <LightningPortrait
                     image={profilePic}
                     alt="Ramesh Maharjan — Full-Stack Developer"
                     name="RAMESH MAHARJAN"
                     location="KATHMANDU, NEPAL"
-                  />
+                  />}
                   <div className="portrait-orbit orbit-a" aria-hidden="true" />
                   <div className="portrait-orbit orbit-b" aria-hidden="true" />
                 </div>
@@ -529,7 +541,7 @@ export default function Home() {
               />
 
               <div className="projects-grid">
-                {featuredPlatforms.map((project, idx) => (
+                {featuredPlatforms.map((project) => (
                   <article
                     key={project.title}
                     className="project-card"
@@ -542,10 +554,10 @@ export default function Home() {
                       <Image
                         src={project.image}
                         alt={`${project.title} screenshot`}
-                        fill
+                        width={project.image.width}
+                        height={project.image.height}
                         sizes="(max-width: 640px) 100vw, (max-width: 1080px) 50vw, 33vw"
                         className="object-cover"
-                        priority={idx === 0}
                       />
                     </div>
                     <div className="project-body">
@@ -627,7 +639,8 @@ export default function Home() {
 
               <div className="flip-grid">
                 {capabilities.map((cap) => (
-                  <article key={cap.index} className="flip-card" data-reveal="up" tabIndex={0}>
+                  <article key={cap.index} className={`flip-card ${flipped === cap.index ? "is-flipped" : ""}`} data-reveal="up">
+                    <button className="flip-control" type="button" aria-label={cap.title} aria-expanded={flipped === cap.index} aria-controls={`skill-${cap.index}`} onClick={() => setFlipped(flipped === cap.index ? null : cap.index)} />
                     <div className="flip-inner">
                       <div className="flip-face flip-front">
                         <span className="flip-index">{cap.index}</span>
@@ -639,7 +652,7 @@ export default function Home() {
                           Flip <i className="fa-solid fa-rotate" />
                         </span>
                       </div>
-                      <div className="flip-face flip-back">
+                      <div className="flip-face flip-back" id={`skill-${cap.index}`} aria-hidden={flipped !== cap.index}>
                         <p>{cap.desc}</p>
                       </div>
                     </div>
