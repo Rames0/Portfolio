@@ -183,9 +183,12 @@ export default function Home() {
     const navLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>(".nav-link"));
 
     let distance = 0;
+    let heroBottom = 80;
     const updateProgress = () => {
       const fraction = distance > 0 ? Math.min(1, window.scrollY / distance) : 0;
       header?.classList.toggle("is-scrolled", window.scrollY > 10);
+      header?.classList.toggle("at-top", window.scrollY < heroBottom);
+      if (window.scrollY < heroBottom) setMobileMenuOpen(false);
       if (progress) progress.style.transform = `scaleX(${fraction})`;
     };
 
@@ -207,6 +210,11 @@ export default function Home() {
     let offsets: { id: string; top: number }[] = [];
     const measure = () => {
       distance = document.documentElement.scrollHeight - innerHeight;
+      const hero = document.getElementById("hero");
+      if (hero) {
+        const style = getComputedStyle(hero);
+        heroBottom = hero.offsetTop + hero.offsetHeight + parseInt(style.marginBottom || "0", 10) - innerHeight;
+      }
       offsets = sections.map(section => ({ id: section.id, top: section.getBoundingClientRect().top + scrollY }));
     };
     measure();

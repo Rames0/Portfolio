@@ -1475,6 +1475,16 @@ dialog.intro-overlay:not([open]) { display: none; }
 html.nav-locked, html.nav-locked body { overflow: hidden; overscroll-behavior: none; }
 
 @media (max-width: 860px) {
+  .site-header {
+    transition: transform 0.4s var(--ease, ease-out), background 0.3s ease;
+  }
+  .site-header.at-top {
+    transform: translateY(-100%);
+    pointer-events: none;
+  }
+  .site-header.at-top .site-nav {
+    display: none;
+  }
   :root { --header-space: calc(73px + env(safe-area-inset-top, 0px)); }
   html { scroll-padding-top: var(--header-space); scroll-padding-bottom: calc(6rem + env(safe-area-inset-bottom, 0px)); }
   #site { padding-top: var(--header-space); }
