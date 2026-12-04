@@ -18,15 +18,31 @@ export function ErgonomicMobileDock() {
     let idleTimer: ReturnType<typeof setTimeout> | undefined;
     let ticking = false;
     let lastY = window.scrollY;
+    let heroBottom = 0;
+
+    const measureHero = () => {
+      const hero = document.getElementById("hero");
+      heroBottom = hero ? hero.offsetTop + hero.offsetHeight - innerHeight : 0;
+    };
+    measureHero();
+
+    const evaluate = (y: number, scrolled: boolean) => {
+      const atTop = y < Math.max(heroBottom, 1);
+      const shouldHide = scrolled || atTop;
+      setHidden(shouldHide);
+      return shouldHide;
+    };
 
     const update = () => {
       ticking = false;
       const y = window.scrollY;
       if (Math.abs(y - lastY) > 2) {
         lastY = y;
-        setHidden(true);
         clearTimeout(idleTimer);
-        idleTimer = setTimeout(() => setHidden(false), SCROLL_IDLE_MS);
+        idleTimer = setTimeout(() => {
+          evaluate(window.scrollY, false);
+        }, SCROLL_IDLE_MS);
+        evaluate(y, true);
       }
     };
 
@@ -37,9 +53,14 @@ export function ErgonomicMobileDock() {
       }
     };
 
+    // Initial state: hidden while at the hero
+    evaluate(window.scrollY, false);
+
     window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", measureHero);
     return () => {
       window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", measureHero);
       clearTimeout(idleTimer);
     };
   }, []);
