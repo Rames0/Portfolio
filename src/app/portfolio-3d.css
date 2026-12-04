@@ -747,6 +747,21 @@ main > .section > .container, .hero-grid, .stats-strip { backface-visibility: hi
 .mobile-dock .dock-cta { background: var(--accent); color: #04120c; font-weight: 700; padding: 0.5rem 0.9rem; }
 .mobile-dock .dock-cta i { color: #04120c; }
 
+/* Hide while scrolling, reveal when scrolling stops */
+.mobile-dock {
+  transition: transform 0.35s var(--ease, cubic-bezier(0.22, 1, 0.36, 1)), opacity 0.3s ease;
+  will-change: transform;
+}
+.mobile-dock.is-docked-hidden {
+  transform: translateY(calc(100% + 1rem + env(safe-area-inset-bottom, 0px)));
+  opacity: 0;
+  pointer-events: none;
+}
+html.motion-off .mobile-dock { transition: none; }
+@media (prefers-reduced-motion: reduce) {
+  .mobile-dock { transition: none; }
+}
+
 /* ===================== REVEAL ANIMATIONS ===================== */
 /* Default (no GSAP): CSS fallback. With GSAP the .is-gsap class hands control over to ScrollTrigger. */
 [data-reveal] { opacity: 0; }
