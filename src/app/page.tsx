@@ -665,9 +665,9 @@ export default function Home() {
                 lead="From municipal service desks to restaurant kitchens, I connect web applications to the devices and processes people use at work."
               />
               <div className="skills-list">
-                {capabilities.map(([icon, title, description]) => (
+                {capabilities.map(([Icon, title, description]) => (
                   <article key={title}>
-                    <i aria-hidden="true" className={`fa-solid fa-${icon}`} />
+                    <Icon aria-hidden="true" size={44} strokeWidth={1.75} />
                     <h3>{title}</h3>
                     <p>{description}</p>
                   </article>

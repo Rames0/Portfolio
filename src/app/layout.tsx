@@ -113,11 +113,15 @@ export default function RootLayout({
                 if (location.pathname === "/" && !params.has("skip") && !params.has("static") &&
                     !motionOff && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
                   try {
-                    if (sessionStorage.getItem("rm-intro")) return;
-                    sessionStorage.setItem("rm-intro", "1");
-                  } catch { return; }
+                    if (params.get("intro") !== "1" && sessionStorage.getItem("rm-intro-v2")) return;
+                  } catch { /* Storage may be disabled. */ }
+                  document.addEventListener("animationstart", function started(event) {
+                    if (event.animationName !== "welcome-cube") return;
+                    document.removeEventListener("animationstart", started);
+                    try { sessionStorage.setItem("rm-intro-v2", "1"); } catch {}
+                    setTimeout(() => root.classList.remove("welcome-first"), 1200);
+                  });
                   root.classList.add("welcome-first");
-                  setTimeout(() => root.classList.remove("welcome-first"), 1100);
                 }
               })()`,
           }}

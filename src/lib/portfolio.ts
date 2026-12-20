@@ -1,3 +1,13 @@
+import {
+  CodeXml,
+  Landmark,
+  FileSignature,
+  Fingerprint,
+  FileText,
+  Zap,
+  Database,
+  SquarePen,
+} from "lucide-react";
 import ambienceImg from "../../public/Ambience.png";
 
 import kansaiImg from "../../public/Kansai.png";
@@ -148,46 +158,46 @@ export const projects = [
 
 export const capabilities = [
   [
-    "code",
+    CodeXml,
     "Full-Stack Development",
     "Java and Grails APIs, relational databases and interfaces in React and Next.js.",
   ],
   [
-    "landmark",
+    Landmark,
     "Government Applications",
     "Citizen requests, municipal records and administrative approvals.",
   ],
   [
-    "file-signature",
+    FileSignature,
     "Digital Signatures",
     "Digital signing for official documents within approval workflows.",
   ],
   [
-    "fingerprint",
+    Fingerprint,
     "Hardware Integration",
     "Fingerprint scanner input and handwritten capture from electronic signature pads.",
   ],
   [
-    "file-pdf",
+    FileText,
     "Document Engineering",
     "HTML-to-PDF templates with Nepali fonts, QR codes and print pagination.",
   ],
   [
-    "bolt",
+    Zap,
     "Real-Time Applications",
     "WebSocket kitchen displays and local order queues for connection interruptions.",
   ],
   [
-    "database",
+    Database,
     "Object Storage",
     "MinIO uploads, retrieval and migration of organization-specific documents.",
   ],
   [
-    "pen-to-square",
+    SquarePen,
     "Developer Tools",
     "Embeddable browser editors with visual and HTML source editing.",
   ],
-];
+] as const;
 export const stack = [
   [
     "Frontend",
