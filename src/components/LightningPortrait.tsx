@@ -59,12 +59,22 @@ export function LightningPortrait({
 
   // Recursive midpoint displacement algorithm for lightning bolts
   const createBoltSegments = useCallback(
-    (p1: Point, p2: Point, displace: number, minDisplace: number): Segment[] => {
+    (
+      p1: Point,
+      p2: Point,
+      displace: number,
+      minDisplace: number,
+    ): Segment[] => {
       const segs: Segment[] = [];
 
       const subdivide = (a: Point, b: Point, d: number, depth: number) => {
         if (d < minDisplace || depth > 6) {
-          segs.push({ p1: a, p2: b, alpha: 1, width: Math.max(1, 3.2 - depth * 0.4) });
+          segs.push({
+            p1: a,
+            p2: b,
+            alpha: 1,
+            width: Math.max(1, 3.2 - depth * 0.4),
+          });
           return;
         }
 
@@ -154,7 +164,12 @@ export function LightningPortrait({
             y: h * 0.4 + Math.random() * (h * 0.55),
           };
 
-      const segs = createBoltSegments(start, end, Math.hypot(end.x - start.x, end.y - start.y) * 0.35, 12);
+      const segs = createBoltSegments(
+        start,
+        end,
+        Math.hypot(end.x - start.x, end.y - start.y) * 0.35,
+        12,
+      );
       const isMain = Math.random() < 0.4;
 
       boltsRef.current.push({
@@ -176,7 +191,12 @@ export function LightningPortrait({
           vy: Math.sin(angle) * speed,
           life: 0,
           maxLife: 15 + Math.random() * 15,
-          color: Math.random() < 0.5 ? "#ffffff" : Math.random() < 0.5 ? "#38bdf8" : "#a855f7",
+          color:
+            Math.random() < 0.5
+              ? "#ffffff"
+              : Math.random() < 0.5
+                ? "#38bdf8"
+                : "#a855f7",
         });
       }
 
@@ -354,7 +374,8 @@ export function LightningPortrait({
           alt={alt}
           width={480}
           height={560}
-          priority
+          sizes="(max-width: 860px) 300px, 480px"
+          preload
           className="portrait-img"
         />
 
@@ -362,7 +383,7 @@ export function LightningPortrait({
         <canvas
           ref={canvasRef}
           className="lightning-canvas"
-          aria-hidden="true"
+          role="presentation"
         />
 
         {/* Thunder Flash Burst Overlay */}

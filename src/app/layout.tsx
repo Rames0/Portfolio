@@ -4,17 +4,25 @@ import "./portfolio-3d.css";
 import ClientBody from "./ClientBody";
 import { GoogleAnalytics, MicrosoftClarity } from "./analytics";
 
-const description = "Explore Ramesh Maharjan's portfolio. Based in Kathmandu, he builds full-stack applications at NIRC Nepal using Grails, MySQL, Node.js, and Next.js.";
+const description =
+  "Full-stack developer based in Kathmandu, Nepal, building government applications, business platforms and real-time systems using Java, Grails, React and Next.js.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.rameshmaharjan.info.np"),
   title: {
-    default: "Ramesh Maharjan | Full-Stack Developer",
+    default: "Ramesh Maharjan | Full-Stack Developer in Nepal",
     template: "%s | Ramesh Maharjan",
   },
   description,
-  keywords: ["Ramesh Maharjan", "Full-Stack Developer Nepal", "NIRC Nepal", "Next.js"],
-  authors: [{ name: "Ramesh Maharjan", url: "https://www.rameshmaharjan.info.np" }],
+  keywords: [
+    "Ramesh Maharjan",
+    "Full-Stack Developer Nepal",
+    "NIRC Nepal",
+    "Next.js",
+  ],
+  authors: [
+    { name: "Ramesh Maharjan", url: "https://www.rameshmaharjan.info.np" },
+  ],
   creator: "Ramesh Maharjan",
   publisher: "Ramesh Maharjan",
   formatDetection: {
@@ -39,13 +47,18 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: "https://www.rameshmaharjan.info.np",
     siteName: "Ramesh Maharjan — Engineering Portfolio",
-    title: "Ramesh Maharjan | Full-Stack Developer",
+    title: "Ramesh Maharjan | Full-Stack Developer in Nepal",
     description,
   },
   twitter: {
     card: "summary_large_image",
-    images: [{ url: "/opengraph-image", alt: "Ramesh Maharjan, full-stack developer in Kathmandu" }],
-    title: "Ramesh Maharjan | Full-Stack Developer",
+    images: [
+      {
+        url: "/opengraph-image",
+        alt: "Ramesh Maharjan, full-stack developer in Kathmandu",
+      },
+    ],
+    title: "Ramesh Maharjan | Full-Stack Developer in Nepal",
     description,
   },
   alternates: {
@@ -80,32 +93,31 @@ export default function RootLayout({
           crossOrigin="anonymous"
         />
         <link
-          href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;600&display=block"
+          href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;600&display=swap"
           rel="stylesheet"
         />
         <link
-          rel="stylesheet" media="print" data-portfolio-styles=""
+          rel="stylesheet"
+          media="print"
+          data-portfolio-styles=""
           href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/css/all.min.css"
         />
         <script
           id="motion-init"
           dangerouslySetInnerHTML={{
-            __html:
-              `(() => {
+            __html: `(() => {
                 const root = document.documentElement;
                 const params = new URLSearchParams(location.search);
                 const motionOff = params.get("motion") === "off";
                 root.classList.toggle("motion-off", motionOff);
                 if (location.pathname === "/" && !params.has("skip") && !params.has("static") &&
                     !motionOff && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+                  try {
+                    if (sessionStorage.getItem("rm-intro")) return;
+                    sessionStorage.setItem("rm-intro", "1");
+                  } catch { return; }
                   root.classList.add("welcome-first");
-                  // Release the page even if the application bundle fails to hydrate.
-                  root.dataset.introStarted = String(performance.now());
-                  setTimeout(() => {
-                    if (!root.classList.contains("welcome-first")) return;
-                    root.classList.remove("welcome-first");
-                    window.dispatchEvent(new Event("portfolio-intro-end"));
-                  }, 3000);
+                  setTimeout(() => root.classList.remove("welcome-first"), 1100);
                 }
               })()`,
           }}
@@ -124,15 +136,33 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{
             __html: JSON.stringify({
               "@context": "https://schema.org",
-              "@type": "Person",
-              "@id": "https://www.rameshmaharjan.info.np/#person",
-              name: "Ramesh Maharjan",
-              jobTitle: "Full-Stack Developer",
-              url: "https://www.rameshmaharjan.info.np",
-              image: "https://www.rameshmaharjan.info.np/Profile.jpeg",
-              worksFor: { "@type": "Organization", name: "NIRC Nepal" },
-              alumniOf: { "@type": "CollegeOrUniversity", name: "Tribhuvan University" },
-              sameAs: ["https://github.com/Rames0", "https://www.linkedin.com/in/ramesh-mhr-1b0514337"],
+              "@graph": [
+                {
+                  "@type": "WebSite",
+                  name: "Ramesh Maharjan",
+                  url: "https://www.rameshmaharjan.info.np",
+                  author: {
+                    "@id": "https://www.rameshmaharjan.info.np/#person",
+                  },
+                },
+                {
+                  "@type": "Person",
+                  "@id": "https://www.rameshmaharjan.info.np/#person",
+                  name: "Ramesh Maharjan",
+                  jobTitle: "Full-Stack Developer",
+                  url: "https://www.rameshmaharjan.info.np",
+                  image: "https://www.rameshmaharjan.info.np/Profile.jpeg",
+                  worksFor: { "@type": "Organization", name: "NIRC Nepal" },
+                  alumniOf: {
+                    "@type": "CollegeOrUniversity",
+                    name: "Tribhuvan University",
+                  },
+                  sameAs: [
+                    "https://github.com/Rames0",
+                    "https://www.linkedin.com/in/ramesh-mhr-1b0514337",
+                  ],
+                },
+              ],
             }).replace(/</g, "\\u003c"),
           }}
         />
